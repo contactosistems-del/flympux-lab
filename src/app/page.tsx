@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
+import { Solutions } from "@/components/Solutions";
 import { About } from "@/components/About";
 import { LocalServices } from "@/components/LocalServices";
 import { NFC } from "@/components/NFC";
@@ -16,6 +17,7 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <Services />
+        <Solutions />
         <LocalServices />
         <NFC />
         <Projects />

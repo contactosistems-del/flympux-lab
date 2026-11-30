@@ -28,10 +28,10 @@ export function SectionHeader({ kicker, title, text, index, center = false }: { 
         {index && <span className="text-white/40">{index} /</span>}
         {kicker}
       </p>
-      <h2 className="mt-4 font-display text-[clamp(32px,4.6vw,54px)] font-semibold leading-[1.04] tracking-[-0.03em] text-balance text-gradient">
+      <h2 className="mt-5 font-display text-[clamp(40px,5.4vw,72px)] font-semibold uppercase leading-[0.95] text-white text-balance">
         {title}
       </h2>
-      {text && <p className={`mt-5 text-lg leading-relaxed text-muted ${center ? "mx-auto" : ""} max-w-2xl`}>{text}</p>}
+      {text && <p className={`mt-6 max-w-2xl text-lg leading-relaxed text-silver-2 ${center ? "mx-auto" : ""}`}>{text}</p>}
     </Reveal>
   );
 }
