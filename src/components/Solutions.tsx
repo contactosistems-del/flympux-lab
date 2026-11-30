@@ -17,7 +17,7 @@ export function Solutions() {
         />
 
         <div className="mt-16 border-t border-line">
-          <div className="hidden grid-cols-[1fr_1.2fr_1.2fr_0.9fr] gap-8 border-b border-line py-4 font-mono text-xs text-white/40 lg:grid">
+          <div className="hidden grid-cols-[1fr_1.2fr_1.2fr_0.9fr] gap-8 border-b border-line py-4 font-mono text-xs text-white/55 lg:grid">
             <span>Sector</span><span>Necesidad</span><span>Solución</span><span>Caso real</span>
           </div>
           {solutions.map((s, i) => (
@@ -25,10 +25,10 @@ export function Solutions() {
               <article className="grid gap-3 border-b border-line py-8 lg:grid-cols-[1fr_1.2fr_1.2fr_0.9fr] lg:gap-8">
                 <h3 className="font-display text-2xl font-semibold uppercase leading-tight text-white">{s.sector}</h3>
                 <p className="text-[15px] leading-relaxed text-silver-2">
-                  <span className="mr-2 font-mono text-xs text-white/40 lg:hidden">Necesidad</span>{s.need}
+                  <span className="mr-2 font-mono text-xs text-white/55 lg:hidden">Necesidad</span>{s.need}
                 </p>
                 <p className="text-[15px] leading-relaxed text-silver">
-                  <span className="mr-2 font-mono text-xs text-white/40 lg:hidden">Solución</span>{s.solution}
+                  <span className="mr-2 font-mono text-xs text-white/55 lg:hidden">Solución</span>{s.solution}
                 </p>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1">
                   {s.projects.map((slug) => (

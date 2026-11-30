@@ -22,7 +22,7 @@ function ProjectLink({ project }: { project: Project }) {
 function CaseMeta({ project, index }: { project: Project; index: number }) {
   return (
     <>
-      <p className="font-mono text-xs text-white/45">
+      <p className="font-mono text-xs text-white/55">
         Caso {String(index + 1).padStart(2, "0")} · {project.type}
       </p>
       <h3 className="mt-3 font-display text-[clamp(30px,3.2vw,44px)] font-semibold uppercase leading-none text-white">{project.name}</h3>

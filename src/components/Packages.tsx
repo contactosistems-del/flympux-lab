@@ -24,12 +24,12 @@ export function Packages() {
                 <article className={`relative flex w-full flex-col bg-ink p-7 ${pkg.featured ? "bg-ink-2" : ""}`}>
                   {pkg.featured && <span className="absolute inset-x-0 top-0 h-0.5 bg-electric" aria-hidden />}
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-8 font-display text-[30px] font-semibold uppercase leading-none text-white">{pkg.name}</h3>
                   <p className="mt-4 text-[15px] leading-relaxed text-silver">{pkg.summary}</p>
                   <p className="mt-5 text-sm leading-relaxed text-silver-2">
-                    <span className="block font-mono text-xs text-white/40">Ideal para</span>
+                    <span className="block font-mono text-xs text-white/55">Ideal para</span>
                     {pkg.idealFor}
                   </p>
                   <ul className="mt-6 space-y-2.5 border-t border-line pt-6">

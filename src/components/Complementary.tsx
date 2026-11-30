@@ -11,7 +11,7 @@ export function Complementary() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[13px] text-electric"><span className="text-white/40">07 /</span> Servicios complementarios</p>
+            <p className="font-mono text-[13px] text-electric"><span className="text-white/55">07 /</span> Servicios complementarios</p>
             <h2 className="mt-4 font-display text-[clamp(30px,3.4vw,44px)] font-semibold uppercase leading-none text-white">También te apoyamos con</h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-silver-2">Servicios puntuales para negocios y hogares, con precio claro cuando aplica.</p>
@@ -27,12 +27,12 @@ export function Complementary() {
                   {service.prices.map((price) => (
                     <div key={price.label} className="flex items-baseline justify-between gap-3 text-sm">
                       <dt className="text-silver-2">{price.label}</dt>
-                      <dd className="font-mono text-white">{price.value} <span className="text-xs text-white/40">MXN</span></dd>
+                      <dd className="font-mono text-white">{price.value} <span className="text-xs text-white/55">MXN</span></dd>
                     </div>
                   ))}
                 </dl>
               )}
-              {service.note && <p className="mt-3 text-xs leading-relaxed text-white/45">{service.note}</p>}
+              {service.note && <p className="mt-3 text-xs leading-relaxed text-white/55">{service.note}</p>}
               <a
                 href={ctaHref(service.cta)}
                 target="_blank"

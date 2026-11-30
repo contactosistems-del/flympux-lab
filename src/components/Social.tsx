@@ -37,7 +37,7 @@ export function SocialButtons({ withLabels = false }: { withLabels?: boolean }) 
               </a>
             ) : (
               <span aria-disabled="true" title={`${n.label}: enlace pendiente de configurar`} className={`${base} cursor-not-allowed opacity-40`}>
-                {n.icon}{withLabels && <>{n.label} <small className="text-[10px] uppercase tracking-wider">pronto</small></>}
+                {n.icon}{withLabels && <>{n.label} <small className="text-[11px] uppercase tracking-wider">pronto</small></>}
               </span>
             )}
           </li>

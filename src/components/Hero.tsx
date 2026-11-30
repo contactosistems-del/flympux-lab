@@ -62,7 +62,7 @@ export function Hero() {
               />
             )}
           </div>
-          <p className="mt-5 font-mono text-[12px] text-white/45">
+          <p className="mt-5 font-mono text-[12px] text-white/55">
             Proyectos reales: {main.name} · {back.name} · {phone.name}
           </p>
         </div>
@@ -72,7 +72,7 @@ export function Hero() {
         <ul className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {capabilities.map((c, i) => (
             <li key={c} className={`py-6 pr-4 text-[15px] text-silver ${i % 2 ? "pl-4 border-l border-line lg:pl-6" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-6" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}>
-              <span className="block font-mono text-xs text-white/35">{String(i + 1).padStart(2, "0")}</span>
+              <span className="block font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
               <span className="mt-2 block">{c}</span>
             </li>
           ))}

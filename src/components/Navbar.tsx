@@ -65,7 +65,7 @@ export function Navbar() {
           {nav.map((n, i) => (
             <li key={n.href} className="border-b border-line">
               <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-4 font-display text-2xl text-white">
-                <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
                 {n.label}
               </a>
             </li>

@@ -37,7 +37,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-white/45 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-white/55 sm:px-8">
           <p>© {new Date().getFullYear()} {site.legalName}. Todos los derechos reservados.</p>
           <Link href="/aviso-de-privacidad/" className="hover:text-white">Aviso de privacidad</Link>
         </div>

@@ -17,7 +17,7 @@ export function SectionHeader({ kicker, title, text, index, center = false }: { 
   return (
     <Reveal className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <p className="inline-flex items-center gap-2 font-mono text-[13px] text-electric">
-        {index && <span className="text-white/40">{index} /</span>}
+        {index && <span className="text-white/55">{index} /</span>}
         {kicker}
       </p>
       <h2 className="mt-5 font-display text-[clamp(40px,5.4vw,72px)] font-semibold uppercase leading-[0.95] text-white text-balance">

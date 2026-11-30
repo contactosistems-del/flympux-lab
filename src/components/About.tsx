@@ -21,7 +21,7 @@ export function About() {
             text={`${site.name} diseña, desarrolla y da mantenimiento a software, plataformas y sitios web para empresas y emprendedores en todo México.`}
           />
           <Reveal className="mt-10 border-l border-electric pl-5">
-            <p className="font-mono text-xs text-white/45">{site.founder.role}</p>
+            <p className="font-mono text-xs text-white/55">{site.founder.role}</p>
             <p className="mt-1 text-[15px] text-silver">{site.founder.name}</p>
           </Reveal>
           <Reveal className="mt-10"><Button href="/#contacto">Hablemos de tu proyecto</Button></Reveal>
@@ -30,7 +30,7 @@ export function About() {
         <ol className="border-t border-line">
           {principles.map((p, i) => (
             <li key={p.title} className="grid grid-cols-[3rem_1fr] border-b border-line py-6">
-              <span className="font-mono text-xs text-white/40">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
               <Reveal delay={i * 50}>
                 <h3 className="font-display text-2xl font-semibold uppercase leading-none text-white">{p.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-silver-2">{p.text}</p>

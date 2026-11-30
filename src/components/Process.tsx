@@ -16,7 +16,7 @@ export function Process() {
             <li key={step.id} className={`relative p-6 ${step.gate ? "bg-ink-2" : "bg-ink"}`}>
               <Reveal delay={i * 60}>
                 <div className="flex h-6 items-center justify-between">
-                  <span className="font-mono text-xs text-white/45">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
                   {step.gate && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-electric/40 px-2.5 py-0.5 font-mono text-[11px] text-electric">
                       <LockIcon /> Requisito

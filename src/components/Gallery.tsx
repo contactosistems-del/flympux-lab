@@ -63,7 +63,7 @@ export function Gallery() {
                 <InstagramIcon size={18} /> Síguenos en Instagram
               </a>
             ) : (
-              <span title="Instagram: enlace pendiente de configurar" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 text-sm font-medium text-white/40">
+              <span title="Instagram: enlace pendiente de configurar" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 text-sm font-medium text-white/55">
                 <InstagramIcon size={18} /> Instagram próximamente
               </span>
             )}
