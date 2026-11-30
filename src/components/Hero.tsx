@@ -1,49 +1,83 @@
 import { Button } from "./ui";
-import { HeroLogo } from "./HeroLogo";
-import { waLink } from "@/lib/site";
+import { BrowserFrame, PhoneFrame } from "./BrowserFrame";
+import { projects, type Project } from "@/content/projects";
 
-const stack = ["React", "Next.js", "Angular", "Python", "FastAPI", "Node.js", "PostgreSQL", "MySQL", "AWS", "Vercel"];
+/** Proyectos reales que se muestran en la composición del Hero (por slug). */
+const HERO_PROJECTS = { main: "eduworkline", back: "muestra-mx", phone: "jfx-seguridad" } as const;
+
+const capabilities = ["Software y sistemas a medida", "Plataformas web", "Sitios empresariales", "Mantenimiento y hosting"];
+
+const bySlug = (slug: string): Project => {
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) throw new Error(`Proyecto no encontrado en src/content/projects.ts: ${slug}`);
+  return project;
+};
 
 export function Hero() {
-  return (
-    <section id="inicio" className="relative isolate overflow-hidden pt-[72px]">
-      {/* Fondo: foto abstracta + rejilla + luces */}
-      <div className="absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-[url('/img/waves-navy.webp')] bg-cover bg-center opacity-60 grayscale brightness-[.8] contrast-125" />
-        <div className="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000,transparent_75%)]" />
-        <div className="absolute -top-40 left-1/2 h-[620px] w-[920px] -translate-x-1/2 rounded-full bg-white/[0.06] blur-[140px]" />
-        <div className="absolute right-[-10%] top-[30%] h-[460px] w-[520px] rounded-full bg-electric/[0.07] blur-[130px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
-      </div>
+  const main = bySlug(HERO_PROJECTS.main);
+  const back = bySlug(HERO_PROJECTS.back);
+  const phone = bySlug(HERO_PROJECTS.phone);
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-10">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] font-medium text-white/80 backdrop-blur">
-            <span className="rounded-full bg-gradient-to-r from-electric to-violet px-2 py-0.5 text-[11px] font-semibold text-[#05120a]">Nuevo</span>
-            Software, sistemas y páginas web a la medida
-          </span>
-          <h1 className="mt-7 font-display text-[clamp(44px,6.4vw,78px)] font-semibold leading-[0.98] tracking-[-0.045em] text-balance">
-            <span className="text-gradient">Transformamos ideas en </span>
-            <span className="text-accent">soluciones digitales.</span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            Diseñamos y desarrollamos software a medida, sitios web empresariales, tiendas en línea y sistemas que hacen crecer tu negocio. Con atención directa y tecnología moderna.
+  return (
+    <section id="inicio" className="relative isolate overflow-hidden border-b border-line pt-[72px]">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[640px] grid-bg opacity-40 [mask-image:linear-gradient(#000,transparent)]" aria-hidden />
+
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
+        <div className="reveal">
+          <p className="font-mono text-[13px] text-white/50">
+            <span className="text-electric">●</span>&nbsp; Estudio de software · México
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <h1 className="mt-6 font-display text-[clamp(38px,4.9vw,66px)] font-semibold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+            Diseñamos y desarrollamos software para empresas.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver-2 sm:text-xl">
+            Sistemas, plataformas y sitios web construidos a la medida de tu operación, con un proceso claro de principio a fin.
+          </p>
+          <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
             <Button href="/#contacto">Solicitar cotización</Button>
-            <Button href={waLink()} external variant="ghost" icon="whatsapp">Hablar por WhatsApp</Button>
-          </div>
-          <div className="mt-12">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">Tecnologías con las que trabajamos</p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white/55">
-              {stack.map((s) => <li key={s}>{s}</li>)}
-            </ul>
+            <Button href="/#proyectos" variant="ghost">Ver proyectos</Button>
           </div>
         </div>
 
-        <HeroLogo />
+        <div className="reveal [animation-delay:120ms]">
+          <div className="relative aspect-[10/8.6]">
+            <BrowserFrame
+              src={back.desktop}
+              domain={back.domain}
+              alt={`Captura de ${back.name}`}
+              className="absolute right-0 top-0 w-[74%] opacity-80"
+            />
+            <BrowserFrame
+              src={main.desktop}
+              domain={main.domain}
+              alt={`Captura de ${main.name}`}
+              priority
+              className="absolute bottom-[6%] left-0 w-[82%]"
+            />
+            {phone.mobile && (
+              <PhoneFrame
+                src={phone.mobile}
+                alt={`Captura en celular de ${phone.name}`}
+                className="absolute bottom-0 right-[3%] w-[21%] min-w-[78px]"
+              />
+            )}
+          </div>
+          <p className="mt-5 font-mono text-[12px] text-white/45">
+            Proyectos reales: {main.name} · {back.name} · {phone.name}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <ul className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+          {capabilities.map((c, i) => (
+            <li key={c} className={`py-6 pr-4 text-[15px] text-silver ${i % 2 ? "pl-4 border-l border-line lg:pl-6" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-6" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}>
+              <span className="block font-mono text-xs text-white/35">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-2 block">{c}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
-

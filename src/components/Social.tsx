@@ -55,9 +55,8 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
-      className="group fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full bg-[#25D366] p-4 text-white shadow-[0_12px_40px_-8px_rgb(37_211_102/.7)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_50px_-8px_rgb(37_211_102/.9)] sm:bottom-7 sm:right-7"
+      className="group fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full bg-[#25D366] p-4 text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/.8)] transition-colors duration-200 hover:bg-[#1fb857] sm:bottom-7 sm:right-7"
     >
-      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.6s]" aria-hidden />
       <WhatsAppIcon size={28} />
       <span className="hidden max-w-0 overflow-hidden whitespace-nowrap pr-0 text-sm font-semibold transition-all duration-500 group-hover:max-w-[160px] group-hover:pr-2 sm:inline">
         ¿Hablamos?

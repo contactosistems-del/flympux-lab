@@ -7,10 +7,10 @@ export function Logo({ className = "" }: { className?: string }) {
         alt="Flympux LAB"
         width={160}
         height={160}
-        className="h-11 w-11 rounded-full shadow-[0_0_18px_rgb(124_255_61/.25)]"
+        className="h-10 w-10 rounded-full"
       />
-      <span className="hidden font-display text-[15px] font-semibold tracking-[0.18em] text-white/85 sm:inline">
-        FLYMPUX <span className="text-accent">LAB</span>
+      <span className="font-display text-[14px] font-semibold tracking-[0.2em] text-silver">
+        FLYMPUX <span className="text-electric">LAB</span>
       </span>
     </span>
   );

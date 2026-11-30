@@ -47,12 +47,13 @@ export const site = {
 export const waLink = (text: string = site.whatsappMessage) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
+/** Navegación principal. Las anclas corresponden a los id de cada sección en la página de inicio. */
 export const nav = [
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#domicilio", label: "A domicilio" },
-  { href: "/#tarjetas-nfc", label: "NFC" },
+  { href: "/#soluciones", label: "Soluciones" },
   { href: "/#proyectos", label: "Proyectos" },
+  { href: "/#paquetes", label: "Paquetes" },
+  { href: "/#proceso", label: "Proceso" },
   { href: "/#nosotros", label: "Nosotros" },
-  { href: "/galeria/", label: "Galería" },
   { href: "/#contacto", label: "Contacto" },
 ];

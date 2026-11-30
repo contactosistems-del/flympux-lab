@@ -38,24 +38,29 @@ export function SectionHeader({ kicker, title, text, index, center = false }: { 
 
 type BtnIcon = "arrow" | "whatsapp" | "none";
 
+/**
+ * Botón-enlace del sitio.
+ * - primary: verde de marca sólido, reservado para la acción principal de cada bloque.
+ * - ghost: contorno fino sobre fondo oscuro, para acciones secundarias.
+ */
 export function Button({ href, children, variant = "primary", external = false, icon, size = "md", className = "" }: { href: string; children: ReactNode; variant?: "primary" | "ghost"; external?: boolean; icon?: BtnIcon; size?: "sm" | "md"; className?: string }) {
   const ic: BtnIcon = icon ?? (variant === "primary" ? "arrow" : "none");
-  const sm = size === "sm";
-  const base = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-[-0.01em] transition-all duration-300 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric ${sm ? "min-h-10 text-sm" : "min-h-[52px] text-[15px]"} ${ic === "none" ? (sm ? "px-5" : "px-7") : sm ? "gap-2.5 pl-5 pr-1" : "gap-3 pl-7 pr-1.5"}`;
+  const sizing = size === "sm" ? "min-h-10 px-4 text-sm gap-2" : "min-h-[50px] px-6 text-[15px] gap-2.5";
   const styles = variant === "primary"
-    ? "bg-[linear-gradient(135deg,#d6ffb8_0%,#7cff3d_45%,#2fd45a_100%)] text-[#05120a] shadow-[inset_0_1px_0_rgb(255_255_255/.65),inset_0_-2px_0_rgb(0_0_0/.12),0_10px_34px_-8px_rgb(124_255_61/.75)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgb(255_255_255/.7),inset_0_-2px_0_rgb(0_0_0/.12),0_16px_50px_-8px_rgb(124_255_61/.95)]"
-    : "ring-gradient bg-white/[0.04] text-white backdrop-blur-md shadow-[inset_0_1px_0_rgb(255_255_255/.08)] hover:-translate-y-0.5 hover:bg-white/[0.08]";
-  const iconBox = `relative grid shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:-rotate-45 ${sm ? "h-8 w-8" : "h-10 w-10"} ${variant === "primary" ? "bg-[#05120a] text-electric" : "bg-white/10 text-white group-hover:bg-electric group-hover:text-[#05120a]"}`;
+    ? "bg-electric text-[#06120a] hover:bg-[#93ff63]"
+    : "border border-line-strong text-white hover:border-white/40 hover:bg-white/[0.04]";
   return (
-    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${base} ${styles} ${className}`}>
-      <span className="pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 -skew-x-12 bg-white/40 blur-md opacity-0 group-hover:opacity-100 group-hover:animate-beam" aria-hidden />
-      <span className="relative">{children}</span>
-      {ic !== "none" && (
-        <span className={iconBox} aria-hidden>
-          {ic === "whatsapp" ? <span className="transition-transform duration-500 group-hover:rotate-45"><WhatsAppIcon size={sm ? 15 : 18} /></span> : (
-            <svg width={sm ? 14 : 16} height={sm ? 14 : 16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          )}
-        </span>
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric ${sizing} ${styles} ${className}`}
+    >
+      {ic === "whatsapp" && <WhatsAppIcon size={size === "sm" ? 15 : 17} />}
+      <span>{children}</span>
+      {ic === "arrow" && (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden>
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       )}
     </a>
   );

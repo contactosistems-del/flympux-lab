@@ -23,44 +23,56 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const solid = scrolled || open;
+
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open ? "border-b border-line bg-ink/75 backdrop-blur-xl" : "border-b border-transparent"}`}>
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center gap-6 px-5 sm:px-8" aria-label="Principal">
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? "border-line bg-ink/90 backdrop-blur-md" : "border-transparent"}`}>
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center gap-8 px-5 sm:px-8" aria-label="Principal">
         <Link href="/#inicio" aria-label="Flympux LAB, ir al inicio"><Logo /></Link>
-        <ul className="ml-auto hidden items-center gap-1 lg:flex">
+
+        <ul className="ml-auto hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition hover:bg-white/5 hover:text-white">{n.label}</a>
+              <a href={n.href} className="text-sm text-silver-2 transition-colors hover:text-white">{n.label}</a>
             </li>
           ))}
         </ul>
-        <div className="ml-auto hidden lg:ml-2 lg:block">
-          <Button href={waLink()} external size="sm">Cotizar proyecto</Button>
+
+        <div className="ml-auto hidden lg:ml-0 lg:block">
+          <Button href="/#contacto" size="sm">Cotizar proyecto</Button>
         </div>
+
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="ml-auto grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+          className="ml-auto grid h-11 w-11 place-items-center rounded-lg border border-line-strong lg:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
         >
-          <span className="relative block h-3.5 w-5">
-            <span className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-white transition ${open ? "translate-y-1.5 rotate-45" : ""}`} />
-            <span className={`absolute left-0 top-1.5 h-0.5 w-5 rounded bg-white transition ${open ? "opacity-0" : ""}`} />
-            <span className={`absolute left-0 top-3 h-0.5 w-5 rounded bg-white transition ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+          <span className="relative block h-3 w-5">
+            <span className={`absolute left-0 top-0 h-px w-5 bg-white transition ${open ? "translate-y-1.5 rotate-45" : ""}`} />
+            <span className={`absolute left-0 top-1.5 h-px w-5 bg-white transition ${open ? "opacity-0" : ""}`} />
+            <span className={`absolute left-0 top-3 h-px w-5 bg-white transition ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
           </span>
         </button>
       </nav>
-      <div id="menu-movil" className={`lg:hidden overflow-hidden transition-[max-height] duration-500 ${open ? "max-h-[480px]" : "max-h-0"}`}>
-        <ul className="space-y-1 px-5 pb-6 pt-2">
-          {nav.map((n) => (
-            <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-lg font-medium text-white/90 hover:bg-white/5">{n.label}</a>
+
+      <div id="menu-movil" hidden={!open} className="h-[calc(100svh-72px)] overflow-y-auto border-t border-line bg-ink lg:hidden">
+        <ul className="px-5 pt-4">
+          {nav.map((n, i) => (
+            <li key={n.href} className="border-b border-line">
+              <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-4 font-display text-2xl text-white">
+                <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, "0")}</span>
+                {n.label}
+              </a>
             </li>
           ))}
-          <li className="pt-3"><Button href={waLink()} external icon="whatsapp" className="w-full">Solicitar cotización</Button></li>
         </ul>
+        <div className="grid gap-3 px-5 py-8">
+          <Button href="/#contacto" className="w-full" icon="none">Solicitar cotización</Button>
+          <Button href={waLink()} external variant="ghost" icon="whatsapp" className="w-full">Escribir por WhatsApp</Button>
+        </div>
       </div>
     </header>
   );
