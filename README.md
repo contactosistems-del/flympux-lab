@@ -28,7 +28,7 @@ Para cambiar textos, servicios, proyectos o paquetes se edita `src/content/`; lo
 
 ## Sistema visual
 - Colores y tipografías definidos como variables en `src/app/globals.css` (bloque `@theme`).
-- Tipografías locales (sin servicios externos): Space Grotesk (títulos), Inter (texto) y JetBrains Mono (etiquetas técnicas).
+- Tipografías locales (sin servicios externos): Barlow Condensed (títulos), IBM Plex Sans (texto) e IBM Plex Mono (etiquetas técnicas).
 - El verde de marca (`electric`) se reserva para llamadas a la acción y acentos.
 
 ## Configuración (un solo archivo)

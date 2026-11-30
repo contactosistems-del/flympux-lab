@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans Variable", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Superficies: negro grafito con textura de grano (ver body::before). */
   --color-ink: #060706;
@@ -26,7 +26,7 @@
  * Sistema visual de Flympux LAB
  * - Fondo grafito, líneas finas y retícula sutil.
  * - El verde (--color-electric) se reserva para llamadas a la acción y acentos.
- * - Títulos en Space Grotesk, texto en Inter y etiquetas técnicas en JetBrains Mono.
+ * - Títulos en Barlow Condensed, texto en IBM Plex Sans y etiquetas técnicas en IBM Plex Mono.
  */
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {

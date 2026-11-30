@@ -27,7 +27,7 @@ export function Hero() {
           <p className="font-mono text-[13px] text-white/50">
             <span className="text-electric">●</span>&nbsp; Estudio de software · México
           </p>
-          <h1 className="mt-6 font-display text-[clamp(38px,4.9vw,66px)] font-semibold leading-[1.02] tracking-[-0.035em] text-white text-balance">
+          <h1 className="mt-6 font-display text-[clamp(48px,6.6vw,92px)] font-semibold uppercase leading-[0.95] tracking-[-0.01em] text-white text-balance">
             Diseñamos y desarrollamos software para empresas.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver-2 sm:text-xl">
