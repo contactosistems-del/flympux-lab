@@ -1,5 +1,4 @@
-"use client";
-import { type ReactNode, type MouseEvent } from "react";
+import { type ReactNode } from "react";
 
 /** Aparece suavemente al entrar en pantalla (animación 100% CSS, visible aunque falle JavaScript). */
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
@@ -9,13 +8,6 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
     </div>
   );
 }
-
-/** Mueve el reflector de la tarjeta con el cursor. */
-export const trackSpot = (e: MouseEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-};
 
 /**
  * Encabezado de sección.

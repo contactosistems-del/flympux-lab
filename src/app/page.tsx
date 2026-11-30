@@ -2,15 +2,15 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Solutions } from "@/components/Solutions";
-import { About } from "@/components/About";
-import { LocalServices } from "@/components/LocalServices";
-import { NFC } from "@/components/NFC";
 import { Projects } from "@/components/Projects";
 import { Packages } from "@/components/Packages";
 import { Process } from "@/components/Process";
+import { About } from "@/components/About";
+import { Complementary } from "@/components/Complementary";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
+/** Página de inicio. El orden de las secciones coincide con la numeración de sus encabezados. */
 export default function Home() {
   return (
     <>
@@ -19,12 +19,11 @@ export default function Home() {
         <Hero />
         <Services />
         <Solutions />
-        <LocalServices />
-        <NFC />
         <Projects />
         <Packages />
-        <About />
         <Process />
+        <About />
+        <Complementary />
         <Contact />
       </main>
       <Footer />

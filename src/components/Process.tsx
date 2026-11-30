@@ -3,8 +3,7 @@ import { processSteps } from "@/content/process";
 
 export function Process() {
   return (
-    <section id="proceso" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-ink-2 to-transparent" aria-hidden />
+    <section id="proceso" className="border-b border-line py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           center
@@ -14,7 +13,7 @@ export function Process() {
         />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {processSteps.map((step, i) => (
-            <li key={step.id} className={`relative bg-ink p-6 ${step.gate ? "bg-[linear-gradient(180deg,rgb(124_255_61/.07),transparent_70%)]" : ""}`}>
+            <li key={step.id} className={`relative p-6 ${step.gate ? "bg-ink-2" : "bg-ink"}`}>
               <Reveal delay={i * 60}>
                 <div className="flex h-6 items-center justify-between">
                   <span className="font-mono text-xs text-white/45">{String(i + 1).padStart(2, "0")}</span>
@@ -24,7 +23,7 @@ export function Process() {
                     </span>
                   )}
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-white">{step.title}</h3>
+                <h3 className="mt-6 font-display text-2xl font-semibold uppercase leading-none text-white">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.description}</p>
               </Reveal>
             </li>

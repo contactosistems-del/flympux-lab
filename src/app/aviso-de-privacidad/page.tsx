@@ -24,8 +24,8 @@ export default function Privacidad() {
     <>
       <Navbar />
       <main id="contenido" className="mx-auto max-w-3xl px-5 pb-24 pt-36 sm:px-8">
-        <p className="text-sm font-medium text-cyan">Legal</p>
-        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">Aviso de privacidad</h1>
+        <p className="font-mono text-[13px] text-electric">Legal</p>
+        <h1 className="mt-3 font-display text-5xl font-semibold uppercase leading-none text-white sm:text-6xl">Aviso de privacidad</h1>
         <p className="mt-4 text-muted">Última actualización: noviembre de 2026</p>
         <div className="mt-12 space-y-10">
           {secciones.map(([t, d]) => (
@@ -35,7 +35,7 @@ export default function Privacidad() {
             </section>
           ))}
         </div>
-        <Link href="/" className="mt-14 inline-block text-cyan underline-offset-4 hover:underline">← Volver al inicio</Link>
+        <Link href="/" className="mt-14 inline-block text-electric underline-offset-4 hover:underline">← Volver al inicio</Link>
       </main>
       <Footer />
     </>

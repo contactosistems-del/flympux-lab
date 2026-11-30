@@ -18,6 +18,8 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    // Permite ocultar el botón flotante de WhatsApp mientras el menú móvil está abierto.
+    document.body.dataset.menu = open ? "open" : "closed";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

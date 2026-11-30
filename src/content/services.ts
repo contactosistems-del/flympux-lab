@@ -60,30 +60,57 @@ export const coreServices: Service[] = [
   },
 ];
 
-export const complementaryServices: Service[] = [
+/**
+ * Servicio complementario. `anchor` conserva los id de secciones anteriores
+ * (#domicilio, #tarjetas-nfc) para que los enlaces ya compartidos sigan funcionando.
+ * Los precios listados aquí son los que ya están publicados y aprobados.
+ */
+export type ComplementaryService = Service & {
+  anchor: string;
+  prices?: { label: string; value: string }[];
+  note?: string;
+  cta: { label: string; whatsappMessage?: string; url?: string };
+};
+
+export const complementaryServices: ComplementaryService[] = [
   {
     id: "soporte-domicilio",
+    anchor: "domicilio",
     title: "Soporte técnico a domicilio",
     description: "Formateo, instalación de Windows, Office y programas, y optimización de equipos.",
     tags: ["Software", "Diagnóstico"],
+    prices: [
+      { label: "Visita y diagnóstico", value: "$350" },
+      { label: "Servicio completo", value: "$500" },
+    ],
+    note: "Piezas: se cotizan y el cliente las adquiere. Cobertura según zona.",
+    cta: { label: "Agendar visita", whatsappMessage: "Hola Flympux LAB, quiero agendar soporte técnico a domicilio." },
   },
   {
     id: "nfc",
+    anchor: "tarjetas-nfc",
     title: "Tarjetas y llaveros NFC",
-    description: "Un toque con el celular abre tu menú, reseñas de Google, WhatsApp o redes.",
+    description: "Un toque con el celular abre tu menú, reseñas de Google, WhatsApp o redes. Programadas para tu negocio.",
     tags: ["Negocios", "Reseñas"],
+    prices: [{ label: "Pago único", value: "$450" }],
+    note: "Envíos a todo México.",
+    cta: { label: "Pedir tarjeta", whatsappMessage: "Hola Flympux LAB, quiero información de las tarjetas NFC." },
   },
   {
     id: "camaras",
+    anchor: "camaras",
     title: "Cámaras de seguridad",
-    description: "Venta e instalación de cámaras IP/WiFi y circuito cerrado en alianza con JFX.",
+    description: "Venta e instalación de cámaras IP/WiFi y circuito cerrado en alianza con JFX Seguridad y Protección.",
     tags: ["CCTV", "Monitoreo"],
+    cta: { label: "Ver paquetes en JFX", url: "https://jfx-seguridad.vercel.app" },
   },
   {
     id: "fotografia",
+    anchor: "fotografia",
     title: "Fotografía profesional",
-    description: "Fotos de producto, retrato y marca personal listas para redes y página web.",
+    description: "Fotos de producto, retrato y marca personal listas para redes, catálogo y página web.",
     tags: ["Producto", "Retrato"],
+    cta: { label: "Cotizar sesión", whatsappMessage: "Hola Flympux LAB, quiero cotizar una sesión de fotos." },
   },
 ];
 
