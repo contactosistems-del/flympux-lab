@@ -9,12 +9,35 @@ npm run dev     # desarrollo en http://localhost:3000
 npm run build   # genera /out listo para publicar
 ```
 
+## Estructura del proyecto
+```
+src/
+  app/          Rutas (Next.js App Router): inicio, galería, aviso de privacidad, sitemap y robots
+  components/   Secciones y componentes de interfaz (ui.tsx contiene los componentes base)
+  content/      Contenido editable, separado del diseño
+    services.ts   Servicios principales y complementarios
+    solutions.ts  Soluciones por tipo de negocio
+    projects.ts   Portafolio de proyectos reales
+    packages.ts   Paquetes comerciales (precios solo con priceApproved: true)
+    process.ts    Etapas del proceso comercial y de desarrollo
+  lib/site.ts   Datos de contacto, redes, dirección del sitio y navegación
+public/         Imágenes, capturas de proyectos y galería
+```
+
+Para cambiar textos, servicios, proyectos o paquetes se edita `src/content/`; los componentes no contienen datos.
+
+## Sistema visual
+- Colores y tipografías definidos como variables en `src/app/globals.css` (bloque `@theme`).
+- Tipografías locales (sin servicios externos): Space Grotesk (títulos), Inter (texto) y JetBrains Mono (etiquetas técnicas).
+- El verde de marca (`electric`) se reserva para llamadas a la acción y acentos.
+
 ## Configuración (un solo archivo)
 Todo lo editable está en **`src/lib/site.ts`**:
 - `whatsapp`, `whatsappDisplay`, `whatsappMessage` — número y mensaje del botón flotante y de todos los botones.
 - `social.facebook` y `social.instagram` — **PENDIENTES**. Mientras estén vacíos, los botones aparecen como "pronto" y no llevan a ningún enlace.
 - `email` — **PENDIENTE** (opcional).
-- `url` — **PENDIENTE**: tu dominio propio (también por variable `NEXT_PUBLIC_SITE_URL`).
+- `url` — dirección pública del sitio. Por defecto `https://flympux-lab.vercel.app`; para un dominio propio, define `NEXT_PUBLIC_SITE_URL`.
+- `founder` — nombre y cargo del fundador (sección Nosotros y datos estructurados).
 - `formEndpoint` — opcional (`NEXT_PUBLIC_FORM_ENDPOINT`). Si configuras Formspree/Web3Forms, el formulario también llega por correo. Sin él, el formulario valida los datos y arma el mensaje para enviarlo por WhatsApp.
 
 ## Galería (sin reconstruir el sitio)
@@ -26,11 +49,14 @@ La galería se lee en el navegador desde `public/galeria/galeria.json` (en produ
 ```
 Categorías: `Páginas web`, `Sistemas`, `Aplicaciones`, `Proyectos digitales`. Usa `"ilustrativa": true` o `"etiqueta": "..."` para imágenes de ejemplo. Borra los ejemplos cuando tengas fotos reales.
 
+## Seguridad
+- Nunca subir credenciales al repositorio: `.env*` y `.dev.vars` están excluidos en `.gitignore`.
+
 ## Publicar en Vercel con dominio propio
 1. Sube este proyecto a GitHub.
 2. En Vercel: *Add New → Project* → importa el repo (detecta Next.js solo).
 3. *Settings → Domains* → agrega tu dominio y sigue las instrucciones DNS.
 
 ## Imágenes
-- Fotografías de stock con licencia libre de Unsplash y Pexels (uso comercial permitido, sin atribución obligatoria).
-- `public/proyectos/`: capturas de los sitios reales de Flympux LAB. "Atlas" es el nombre público de una plataforma institucional; su captura usa datos de demostración.
+- Las fotografías de stock se están reemplazando por capturas reales de proyectos y recursos propios.
+- `public/proyectos/`: capturas de los sitios reales de Flympux LAB.

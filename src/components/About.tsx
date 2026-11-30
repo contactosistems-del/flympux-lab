@@ -27,7 +27,7 @@ export function About() {
 
         <div>
           <SectionHeader
-            kicker="Nosotros"
+            index="06" kicker="Nosotros"
             title={<>Tecnología seria, trato cercano</>}
             text="Flympux LAB es un laboratorio de software que acerca desarrollo de nivel empresarial a negocios de todos los tamaños. Escuchamos, diseñamos y construimos contigo."
           />

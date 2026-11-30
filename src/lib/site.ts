@@ -12,8 +12,9 @@ export const site = {
   legalName: "Flympux LAB",
   tagline: "Software & Digital Innovation",
 
-  // PENDIENTE: tu dominio propio (se usa en SEO, Open Graph y sitemap).
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://flympuxlab.com",
+  // Dirección pública del sitio (SEO, Open Graph y sitemap).
+  // Para conectar un dominio propio, define NEXT_PUBLIC_SITE_URL en el entorno de despliegue.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://flympux-lab.vercel.app",
 
   description:
     "Desarrollo de software a medida, páginas web empresariales, tiendas en línea, sistemas administrativos y automatización de procesos para empresas y emprendedores en México.",
@@ -27,6 +28,8 @@ export const site = {
   // PENDIENTE: correo de contacto (opcional). Vacío = no se muestra.
   email: "",
 
+  founder: { name: "Ing. Daniel Félix Cázares", role: "Fundador y director" },
+
   location: "Servicio en todo México",
   coverage: "Cobertura nacional",
 
@@ -35,7 +38,6 @@ export const site = {
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
 
   social: {
-    // PENDIENTE: URL de tu página empresarial de Facebook, p. ej. "https://www.facebook.com/tu-pagina"
     facebook: "https://www.facebook.com/Flympuxlab/",
     // PENDIENTE: URL de tu perfil empresarial de Instagram, p. ej. "https://www.instagram.com/tu-usuario"
     instagram: "",

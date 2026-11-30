@@ -26,7 +26,7 @@ export function Services() {
     <section id="servicios" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          kicker="Servicios"
+          index="01" kicker="Servicios"
           title={<>Todo lo que tu empresa necesita para operar en digital</>}
           text="Desde una página web profesional hasta sistemas complejos. Cada proyecto se diseña según tus objetivos, tu presupuesto y la forma en que trabaja tu equipo."
         />

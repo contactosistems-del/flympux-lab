@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { WhatsAppFloat } from "@/components/Social";
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#050505", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#060706", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,6 +50,7 @@ const jsonLd = {
   telephone: `+${site.whatsapp}`,
   areaServed: "MX",
   address: { "@type": "PostalAddress", addressCountry: "MX" },
+  founder: { "@type": "Person", name: site.founder.name, jobTitle: site.founder.role },
   sameAs: [site.social.facebook, site.social.instagram].filter(Boolean),
 };
 

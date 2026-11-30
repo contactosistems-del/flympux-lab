@@ -3,15 +3,31 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
-  --color-ink: #050505;
-  --color-ink-2: #0d0d0d;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Superficies: negro grafito con textura de grano (ver body::before). */
+  --color-ink: #060706;
+  --color-ink-2: #0c0e0c;
   --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  /* Plata del logotipo FLX: color secundario para títulos y detalles. */
+  --color-silver: #cfd5d1;
+  --color-silver-2: #9aa39d;
+
+  /* Verde de marca: usar con moderación (botones, indicadores, acentos). */
   --color-electric: #7cff3d;
   --color-cyan: #c8ff9e;
   --color-violet: #22c55e;
   --color-muted: #9aaa9f;
 }
 
+/*
+ * Sistema visual de Flympux LAB
+ * - Fondo grafito, líneas finas y retícula sutil.
+ * - El verde (--color-electric) se reserva para llamadas a la acción y acentos.
+ * - Títulos en Space Grotesk, texto en Inter y etiquetas técnicas en JetBrains Mono.
+ */
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   background: var(--color-ink);

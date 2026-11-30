@@ -4,11 +4,8 @@ import { useState, type FormEvent } from "react";
 import { Reveal, SectionHeader, WhatsAppIcon } from "./ui";
 import { site, waLink } from "@/lib/site";
 import { SocialButtons } from "./Social";
+import { contactServiceOptions } from "@/content/services";
 
-const servicios = [
-  "Desarrollo de software a medida", "Página web empresarial", "Tienda en línea (e-commerce)",
-  "Sistema administrativo", "Automatización de procesos", "Aplicación web", "Mantenimiento y soporte técnico", "Otro",
-];
 const presupuestos = ["Aún no lo sé", "Menos de $10,000 MXN", "$10,000 – $30,000 MXN", "$30,000 – $80,000 MXN", "Más de $80,000 MXN"];
 
 type Data = { nombre: string; empresa: string; correo: string; telefono: string; servicio: string; presupuesto: string; mensaje: string; acepto: boolean };
@@ -75,7 +72,7 @@ export function Contact() {
       <div className="absolute bottom-0 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.04] blur-[150px]" aria-hidden />
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <SectionHeader kicker="Contacto" title={<>Cuéntanos tu idea y te enviamos una cotización</>} text="Cuéntanos qué necesitas y te respondemos con una propuesta a la medida de tu proyecto." />
+          <SectionHeader index="08" kicker="Contacto" title={<>Cuéntanos tu idea y te enviamos una cotización</>} text="Cuéntanos qué necesitas y te respondemos con una propuesta a la medida de tu proyecto." />
           <Reveal className="mt-10 space-y-4">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#25D366]/60 hover:bg-[#25D366]/[0.06]">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#25D366] text-white"><WhatsAppIcon size={24} /></span>
@@ -128,7 +125,7 @@ export function Contact() {
                 <label className="text-sm font-medium text-white/80">Servicio de interés *
                   <select {...aria("servicio")} className={`${cls("servicio")} appearance-none`} value={d.servicio} onChange={(e) => set("servicio", e.target.value)}>
                     <option value="" className="bg-ink-2">Selecciona una opción</option>
-                    {servicios.map((s) => <option key={s} className="bg-ink-2">{s}</option>)}
+                    {contactServiceOptions.map((s) => <option key={s} className="bg-ink-2">{s}</option>)}
                   </select><Err k="servicio" />
                 </label>
                 <label className="text-sm font-medium text-white/80">Presupuesto estimado
@@ -142,7 +139,7 @@ export function Contact() {
                 </label>
                 <div className="sm:col-span-2">
                   <label className="flex cursor-pointer items-start gap-3 text-sm text-muted">
-                    <input {...aria("acepto")} type="checkbox" checked={d.acepto} onChange={(e) => set("acepto", e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#3b82ff]" />
+                    <input {...aria("acepto")} type="checkbox" checked={d.acepto} onChange={(e) => set("acepto", e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-electric" />
                     <span>He leído y acepto el <Link href="/aviso-de-privacidad/" className="text-cyan underline-offset-4 hover:underline">aviso de privacidad</Link>.</span>
                   </label>
                   <Err k="acepto" />

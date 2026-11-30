@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SocialButtons } from "./Social";
 import { nav, site, waLink } from "@/lib/site";
+import { coreServices, complementaryServices } from "@/content/services";
 
-const servicios = ["Software a medida", "Páginas web empresariales", "Tiendas en línea", "Sistemas administrativos", "Automatización de procesos", "Aplicaciones web", "Mantenimiento y soporte", "Soporte a domicilio", "Tarjetas NFC", "Cámaras de seguridad", "Fotografía profesional"];
+const footerServices = [...coreServices, ...complementaryServices].map((s) => s.title);
+
 
 export function Footer() {
   return (
@@ -16,7 +18,7 @@ export function Footer() {
         </div>
         <div>
           <h2 className="font-display text-sm font-semibold text-white">Servicios</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">{servicios.map((s) => <li key={s}><Link href="/#servicios" className="hover:text-white">{s}</Link></li>)}</ul>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">{footerServices.map((s) => <li key={s}><Link href="/#servicios" className="hover:text-white">{s}</Link></li>)}</ul>
         </div>
         <div>
           <h2 className="font-display text-sm font-semibold text-white">Navegación</h2>
