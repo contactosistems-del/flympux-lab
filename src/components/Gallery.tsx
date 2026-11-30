@@ -59,7 +59,7 @@ export function Gallery() {
           <SectionHeader kicker="Portafolio visual" title={<>Galería de proyectos y fotografías</>} text="Una muestra visual de nuestro trabajo. Se actualiza constantemente con nuevos proyectos." />
           <Reveal>
             {site.social.instagram ? (
-              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/12 px-5 text-sm font-semibold text-white transition hover:border-transparent hover:bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)]">
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/12 px-5 text-sm font-semibold text-white transition hover:border-white/40">
                 <InstagramIcon size={18} /> Síguenos en Instagram
               </a>
             ) : (

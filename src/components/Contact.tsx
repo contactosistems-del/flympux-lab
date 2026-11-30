@@ -63,8 +63,8 @@ export function Contact() {
   }
 
   const field = "mt-2 block w-full rounded-xl border bg-white/[0.03] px-4 py-3.5 text-base text-white placeholder:text-white/30 outline-none transition focus:border-electric focus:bg-white/[0.05] focus:ring-2 focus:ring-electric/20";
-  const cls = (k: keyof Data) => `${field} ${errors[k] ? "border-rose-400/70" : "border-white/10"}`;
-  const Err = ({ k }: { k: keyof Data }) => errors[k] ? <p id={`e-${k}`} className="mt-1.5 text-sm text-rose-300" role="alert">{errors[k]}</p> : null;
+  const cls = (k: keyof Data) => `${field} ${errors[k] ? "border-red-500/70" : "border-white/10"}`;
+  const Err = ({ k }: { k: keyof Data }) => errors[k] ? <p id={`e-${k}`} className="mt-1.5 text-sm text-red-400" role="alert">{errors[k]}</p> : null;
   const aria = (k: keyof Data) => ({ id: `f-${k}`, "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `e-${k}` : undefined });
 
   return (

@@ -19,7 +19,7 @@ type Net = { key: string; label: string; href: string; icon: React.ReactNode; ho
 
 export const networks = (): Net[] => [
   { key: "facebook", label: "Facebook", href: site.social.facebook, icon: <FacebookIcon />, hover: "hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white" },
-  { key: "instagram", label: "Instagram", href: site.social.instagram, icon: <InstagramIcon />, hover: "hover:border-transparent hover:bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)] hover:text-white" },
+  { key: "instagram", label: "Instagram", href: site.social.instagram, icon: <InstagramIcon />, hover: "hover:border-white/40 hover:text-white" },
   { key: "whatsapp", label: "WhatsApp", href: waLink(), icon: <WhatsAppIcon size={20} />, hover: "hover:border-[#25D366] hover:bg-[#25D366] hover:text-white" },
 ];
 
