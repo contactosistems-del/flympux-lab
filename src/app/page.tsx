@@ -6,6 +6,7 @@ import { About } from "@/components/About";
 import { LocalServices } from "@/components/LocalServices";
 import { NFC } from "@/components/NFC";
 import { Projects } from "@/components/Projects";
+import { Packages } from "@/components/Packages";
 import { Process } from "@/components/Process";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -21,6 +22,7 @@ export default function Home() {
         <LocalServices />
         <NFC />
         <Projects />
+        <Packages />
         <About />
         <Process />
         <Contact />

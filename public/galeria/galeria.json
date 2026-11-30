@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Para agregar una imagen: súbela a la carpeta /galeria (o usa una ruta existente) y agrega un objeto a 'items'. Categorías válidas: Páginas web, Sistemas, Aplicaciones, Proyectos digitales. Usa 'etiqueta' para una leyenda propia o 'ilustrativa': true para fotos de stock.",
+  "_instrucciones": "Para agregar una imagen: súbela a la carpeta /galeria (o usa una ruta existente) y agrega un objeto a 'items'. Categorías válidas: Páginas web, Sistemas, Aplicaciones, Proyectos digitales. Usa 'etiqueta' para una leyenda propia (solo capturas o fotografías propias).",
   "items": [
     {
       "src": "/proyectos/jfx-seguridad-d.webp",
@@ -20,13 +20,6 @@
       "descripcion": "Portal de encuestas y opinión pública con panel administrativo."
     },
     {
-      "src": "/galeria/server-room.webp",
-      "titulo": "Infraestructura en la nube",
-      "categoria": "Proyectos digitales",
-      "descripcion": "Fotografía ilustrativa.",
-      "ilustrativa": true
-    },
-    {
       "src": "/proyectos/nails-glez-d.webp",
       "titulo": "Nails Glez",
       "categoria": "Páginas web",
@@ -45,24 +38,28 @@
       "descripcion": "Taquizas a domicilio con cotizador de eventos."
     },
     {
-      "src": "/galeria/team-coding.webp",
-      "titulo": "Desarrollo en equipo",
-      "categoria": "Proyectos digitales",
-      "descripcion": "Fotografía ilustrativa.",
-      "ilustrativa": true
-    },
-    {
       "src": "/proyectos/nails-glez-m.webp",
       "titulo": "Nails Glez en celular",
       "categoria": "Páginas web",
       "descripcion": "Versión móvil con agenda de citas."
     },
     {
-      "src": "/galeria/hdd-install.webp",
-      "titulo": "Mantenimiento de equipos",
-      "categoria": "Proyectos digitales",
-      "descripcion": "Fotografía ilustrativa.",
-      "ilustrativa": true
+      "src": "/proyectos/eduworkline-d.webp",
+      "titulo": "EduWorkLine",
+      "categoria": "Sistemas",
+      "descripcion": "Plataforma de capacitación con panel administrativo y constancias."
+    },
+    {
+      "src": "/proyectos/athiri-d.webp",
+      "titulo": "Élite Spa",
+      "categoria": "Páginas web",
+      "descripcion": "Catálogo digital de servicios para cabina cosmetológica."
+    },
+    {
+      "src": "/proyectos/eduworkline-m.webp",
+      "titulo": "EduWorkLine en celular",
+      "categoria": "Sistemas",
+      "descripcion": "Lecciones y progreso desde el celular."
     }
   ]
 }
