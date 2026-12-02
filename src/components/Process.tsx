@@ -7,7 +7,7 @@ export function Process() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           center
-          index="05" kicker="Proceso de trabajo"
+          index="06" kicker="Proceso de trabajo"
           title={<>De la idea a la entrega, por etapas claras</>}
           text="El desarrollo inicia únicamente con contrato firmado y anticipo confirmado. Así protegemos tu inversión y nuestro trabajo."
         />

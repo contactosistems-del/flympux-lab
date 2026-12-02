@@ -2,9 +2,8 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SocialButtons } from "./Social";
 import { nav, site, waLink } from "@/lib/site";
-import { coreServices, complementaryServices } from "@/content/services";
+import { footerServices } from "@/content/services";
 
-const footerServices = [...coreServices, ...complementaryServices].map((s) => s.title);
 
 
 export function Footer() {
@@ -13,17 +12,16 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-5 max-w-xs leading-relaxed text-muted">Desarrollo de software, sistemas y páginas web para empresas y emprendedores.</p>
+          <p className="mt-5 max-w-xs leading-relaxed text-muted">Páginas web, software, contenido, identidad visual y soporte para negocios en México.</p>
           <div className="mt-6"><SocialButtons /></div>
         </div>
         <div>
           <h2 className="font-display text-sm font-semibold text-white">Servicios</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">{footerServices.map((s) => <li key={s}><Link href="/#servicios" className="hover:text-white">{s}</Link></li>)}</ul>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">{footerServices.map((s) => <li key={s.href}><Link href={s.href} className="hover:text-white">{s.name}</Link></li>)}</ul>
         </div>
         <div>
           <h2 className="font-display text-sm font-semibold text-white">Navegación</h2>
           <ul className="mt-4 space-y-2.5 text-[15px] text-muted">
-            <li><Link href="/#inicio" className="hover:text-white">Inicio</Link></li>
             {nav.map((n) => <li key={n.href}><Link href={n.href} className="hover:text-white">{n.label}</Link></li>)}
           </ul>
         </div>

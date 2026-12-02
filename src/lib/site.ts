@@ -17,7 +17,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://flympux-lab.vercel.app",
 
   description:
-    "Desarrollo de software a medida, páginas web empresariales, tiendas en línea, sistemas administrativos y automatización de procesos para empresas y emprendedores en México.",
+    "Páginas web, software a medida, marketing digital, producción audiovisual, diseño de identidad, fotografía, videovigilancia y soporte computacional para negocios en México.",
 
   // WhatsApp: número en formato internacional sin "+" ni espacios.
   whatsapp: "525650886350",
@@ -49,12 +49,12 @@ export const waLink = (text: string = site.whatsappMessage) =>
 
 /** Navegación principal. Las anclas corresponden a los id de cada sección en la página de inicio. */
 export const nav = [
+  { href: "/#inicio", label: "Inicio" },
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#soluciones", label: "Soluciones" },
-  { href: "/#proyectos", label: "Proyectos" },
   { href: "/#paquetes", label: "Paquetes" },
-  { href: "/#reels", label: "Reels" },
-  { href: "/#proceso", label: "Proceso" },
+  { href: "/#reels", label: "Audiovisual" },
+  { href: "/#proyectos", label: "Portafolio" },
   { href: "/#nosotros", label: "Nosotros" },
+  { href: "/#proceso", label: "Proceso" },
   { href: "/#contacto", label: "Contacto" },
 ];

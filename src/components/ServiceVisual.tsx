@@ -1,5 +1,5 @@
 /**
- * Ilustración animada de cada servicio (SVG + CSS), identificada por el `id` de src/content/services.ts.
+ * Ilustración animada de cada línea de servicio (SVG + CSS), identificada por `visual` en src/content/catalog.ts.
  * Las animaciones usan la clase `loop`: solo corren mientras la tarjeta está en pantalla (data-animate).
  * Para un servicio nuevo, agrega su caso aquí; si no existe, se muestra la ilustración de código.
  */
@@ -108,16 +108,76 @@ function Pulse() {
   );
 }
 
-const visuals: Record<string, () => React.JSX.Element> = {
-  software: Code,
-  web: Browser,
-  ecommerce: Store,
-  sistemas: Dashboard,
-  apps: Phone,
-  automatizacion: Flow,
-  mantenimiento: Pulse,
-};
+function Play() {
+  return (
+    <svg viewBox="0 0 160 90" className="h-full w-full" aria-hidden>
+      <rect x="44" y="4" width="46" height="82" rx="8" fill="none" stroke={LINE} strokeWidth="2" />
+      <path d="M61 34l14 11-14 11z" fill={NEON} className="loop" style={{ transformOrigin: "67px 45px", transformBox: "fill-box", animation: "pop 1.6s ease-in-out infinite" }} />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={100 + i * 13} y="30" width="8" height="30" rx="2" fill={i === 1 ? NEON : LINE}
+          className="loop" style={{ transformOrigin: `0 45px`, animation: `bar 1.4s ease-in-out ${i * 0.15}s infinite` }} />
+      ))}
+    </svg>
+  );
+}
 
+function Design() {
+  return (
+    <svg viewBox="0 0 160 90" className="h-full w-full" aria-hidden>
+      <circle cx="52" cy="45" r="30" fill="none" stroke={LINE} />
+      <circle cx="52" cy="45" r="18" fill="none" stroke={LINE} strokeDasharray="3 3" />
+      <line x1="12" y1="45" x2="92" y2="45" stroke={LINE} /><line x1="52" y1="6" x2="52" y2="84" stroke={LINE} />
+      <path d="M36 60 L52 26 L68 60" fill="none" stroke={NEON} strokeWidth="3" strokeLinejoin="round"
+        strokeDasharray="90" strokeDashoffset="90" className="loop" style={{ animation: "dash 2.6s ease-in-out infinite" }} />
+      {["#060706", NEON, "#cfd5d1", "#ffffff"].map((c, i) => (
+        <rect key={c} x={104 + (i % 2) * 24} y={22 + Math.floor(i / 2) * 24} width="20" height="20" rx="4" fill={c} stroke={LINE} />
+      ))}
+    </svg>
+  );
+}
+
+function Aperture() {
+  return (
+    <svg viewBox="0 0 160 90" className="h-full w-full" aria-hidden>
+      {[[30, 14], [130, 14], [30, 76], [130, 76]].map(([x, y], i) => (
+        <path key={i} d={`M${x} ${y + (y < 45 ? 10 : -10)} V${y} H${x + (x < 80 ? 10 : -10)}`} fill="none" stroke={NEON} strokeWidth="2.5" />
+      ))}
+      <circle cx="80" cy="45" r="20" fill="none" stroke={LINE} strokeWidth="2" />
+      <rect x="72" y="37" width="16" height="16" fill="none" stroke={NEON} strokeWidth="2"
+        className="loop" style={{ transformOrigin: "80px 45px", transformBox: "view-box", animation: "pop 2s ease-in-out infinite" }} />
+      <text x="34" y="62" fill="rgb(255 255 255 / .5)" fontFamily="monospace" fontSize="8">f/1.8</text>
+    </svg>
+  );
+}
+
+function Camera() {
+  return (
+    <svg viewBox="0 0 160 90" className="h-full w-full" aria-hidden>
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={10 + (i % 2) * 52} y={8 + Math.floor(i / 2) * 38} width="48" height="34" rx="3" fill="rgb(255 255 255 / .04)" stroke={LINE} />
+      ))}
+      <circle cx="18" cy="15" r="2.5" fill={NEON} className="loop" style={{ animation: "blink 1.2s steps(1) infinite" }} />
+      <path d="M118 30h26l6 6v14h-32z" fill="none" stroke={NEON} strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx="128" cy="43" r="5" fill="none" stroke={NEON} strokeWidth="2" />
+      <line x1="134" y1="50" x2="134" y2="66" stroke={LINE} strokeWidth="3" />
+    </svg>
+  );
+}
+
+/** Ilustración por tipo de composición (ver `visual` en src/content/catalog.ts). */
+const visuals: Record<string, () => React.JSX.Element> = {
+  web: Browser,
+  social: Phone,
+  software: Dashboard,
+  marketing: Flow,
+  video: Play,
+  design: Design,
+  photo: Aperture,
+  cameras: Camera,
+  support: Pulse,
+  code: Code,
+  store: Store,
+};
 export function ServiceVisual({ id }: { id: string }) {
   const Visual = visuals[id] ?? Code;
   return (

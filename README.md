@@ -15,17 +15,26 @@ src/
   app/          Rutas (Next.js App Router): inicio, galería, aviso de privacidad, sitemap y robots
   components/   Secciones y componentes de interfaz (ui.tsx contiene los componentes base)
   content/      Contenido editable, separado del diseño
-    services.ts   Servicios principales y complementarios
+    services.ts   Servicios complementarios (NFC, soporte a domicilio), opciones del formulario y pie
+    catalog.ts    Catálogo comercial: 9 líneas de servicio, paquetes, textos y precios
     solutions.ts  Soluciones por tipo de negocio
     projects.ts   Portafolio de proyectos reales
-    packages.ts   Paquetes comerciales (precios solo con priceApproved: true)
     process.ts    Etapas del proceso comercial y de desarrollo
-    production.ts Paquetes de producción audiovisual (Reels) y Reels de muestra (/public/reels)
+    production.ts Reels de muestra (/public/reels); agrega aquí cada Reel nuevo
   lib/site.ts   Datos de contacto, redes, dirección del sitio y navegación
 public/         Imágenes, capturas de proyectos y galería
 ```
 
 Para cambiar textos, servicios, proyectos o paquetes se edita `src/content/`; los componentes no contienen datos.
+
+## Catálogo de servicios
+
+Cada línea de `src/content/catalog.ts` genera su página en `/servicios/<slug>/` (problema, beneficios,
+paquetes, ejemplos reales y botones de WhatsApp) y aparece en Servicios, Paquetes, pie y formulario.
+
+- **Precio pendiente:** deja `price: null`; el sitio muestra «Cotizar». Al definirlo, escribe el número (MXN).
+- **Datos por confirmar:** la lista `pending` de cada paquete es solo interna y nunca se muestra al público.
+- **Nuevo Reel:** copia el MP4 y su portada a `/public/reels`, agrégalo en `production.ts` y su id en `reels` de la línea.
 
 ## Sistema visual
 - Colores y tipografías definidos como variables en `src/app/globals.css` (bloque `@theme`).

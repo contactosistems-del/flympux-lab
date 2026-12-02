@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Observador único de animaciones para toda la página (se monta una vez en layout.tsx).
@@ -12,6 +13,8 @@ import { useEffect } from "react";
  * aplica cuando <html> tiene data-anim (ver globals.css).
  */
 export function AnimationObserver() {
+  // Se vuelve a ejecutar en cada cambio de página para observar los elementos de la página nueva.
+  const pathname = usePathname();
   useEffect(() => {
     const root = document.documentElement;
     const reveals = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
@@ -46,7 +49,7 @@ export function AnimationObserver() {
       revealObserver.disconnect();
       loopObserver.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

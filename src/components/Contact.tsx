@@ -71,7 +71,7 @@ export function Contact() {
     <section id="contacto" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <SectionHeader index="08" kicker="Contacto" title={<>Cuéntanos tu proyecto</>} text="Envíanos tu solicitud con el mayor detalle posible. Te respondemos para preparar el brief y la cotización." />
+          <SectionHeader index="09" kicker="Contacto" title={<>Cuéntanos tu proyecto</>} text="Envíanos tu solicitud con el mayor detalle posible. Te respondemos para preparar el brief y la cotización." />
           <Reveal className="mt-10 space-y-4">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-white/30">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#25D366] text-white"><WhatsAppIcon size={24} /></span>

@@ -1,10 +1,11 @@
-import { Button, Reveal, SectionHeader } from "./ui";
-import { packages, visiblePrice } from "@/content/packages";
-import { waLink } from "@/lib/site";
+import Link from "next/link";
+import { Reveal, SectionHeader } from "./ui";
+import { categories, priceLabel, serviceLines } from "@/content/catalog";
 
-const formatMXN = (value: number) =>
-  new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(value);
-
+/**
+ * Resumen de paquetes de todas las líneas de servicio (página de inicio).
+ * Cada fila lleva a los paquetes completos en /servicios/<slug>/#paquetes.
+ */
 export function Packages() {
   return (
     <section id="paquetes" className="border-b border-line py-24 sm:py-32">
@@ -12,53 +13,34 @@ export function Packages() {
         <SectionHeader
           index="04"
           kicker="Paquetes"
-          title={<>Soluciones para cada etapa de tu negocio</>}
-          text="Cada proyecto se cotiza según su alcance. El precio, los entregables y los tiempos se confirman por escrito antes de iniciar."
+          title={<>Paquetes por servicio</>}
+          text="Precios en pesos mexicanos. Donde dice «Cotizar», el importe depende del alcance de tu proyecto y se confirma por escrito antes de iniciar."
         />
-
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
-          {packages.map((pkg, i) => {
-            const price = visiblePrice(pkg);
-            return (
-              <Reveal key={pkg.id} delay={i * 60} className="flex">
-                <article className={`relative flex w-full flex-col bg-ink p-7 ${pkg.featured ? "bg-ink-2" : ""}`}>
-                  {pkg.featured && <span className="absolute inset-x-0 top-0 h-0.5 bg-electric" aria-hidden />}
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
+        <div className="mt-14 grid gap-10 lg:grid-cols-3">
+          {categories.map((c) => (
+            <Reveal key={c.id}>
+              <h3 className="border-b border-electric/50 pb-3 font-mono text-[13px] text-electric">{c.name}</h3>
+              <div className="divide-y divide-line">
+                {serviceLines.filter((s) => s.category === c.id).map((s) => (
+                  <div key={s.slug} className="py-5">
+                    <Link href={`/servicios/${s.slug}/#paquetes`} className="group flex items-baseline justify-between gap-4">
+                      <span className="font-display text-xl font-semibold uppercase leading-tight text-white">{s.name}</span>
+                      <span aria-hidden className="text-electric transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                    <ul className="mt-3 space-y-1.5">
+                      {s.packages.slice(0, 4).map((p) => (
+                        <li key={p.id} className="flex justify-between gap-4 text-sm">
+                          <span className="text-silver-2">{p.name}</span>
+                          <span className={`font-mono ${p.price === null ? "text-white/55" : "text-white"}`}>{priceLabel(p.price)}</span>
+                        </li>
+                      ))}
+                      {s.packages.length > 4 && <li className="font-mono text-xs text-white/50">+{s.packages.length - 4} modalidades más</li>}
+                    </ul>
                   </div>
-                  <h3 className="mt-8 font-display text-[30px] font-semibold uppercase leading-none text-white">{pkg.name}</h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-silver">{pkg.summary}</p>
-                  <p className="mt-5 text-sm leading-relaxed text-silver-2">
-                    <span className="block font-mono text-xs text-white/55">Ideal para</span>
-                    {pkg.idealFor}
-                  </p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
-                    {pkg.includes.map((item) => (
-                      <li key={item} className="flex gap-3 text-[15px] text-white/85">
-                        <span className="mt-[9px] h-1 w-2.5 shrink-0 bg-electric" aria-hidden />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-8">
-                    <p className="font-display text-3xl font-semibold uppercase text-white">
-                      {price === null ? "Cotizar" : <>Desde {formatMXN(price)}</>}
-                    </p>
-                    <Button
-                      href={waLink(`Hola Flympux LAB, quiero cotizar el paquete ${pkg.name}.`)}
-                      external
-                      variant={pkg.featured ? "primary" : "ghost"}
-                      icon="arrow"
-                      size="sm"
-                      className="mt-5 w-full"
-                    >
-                      Solicitar cotización
-                    </Button>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                ))}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

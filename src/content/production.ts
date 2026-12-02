@@ -1,63 +1,15 @@
 /**
- * Línea comercial de producción audiovisual (Reels y videos verticales).
- *
- * Precios en MXN autorizados por la dirección (dic 2026).
- * Los alcances de cada paquete (`includes`) deben confirmarse; edítalos aquí sin tocar los componentes.
+ * Reels propios de FLYMPUX LAB usados como portafolio de producción audiovisual.
+ * Archivos en /public/reels: versión web 720x1280 (MP4 H.264) + portada JPG.
+ * Para agregar un Reel nuevo: exporta la versión web con el mismo formato y añade una entrada aquí.
+ * Los paquetes y precios de esta línea están en src/content/catalog.ts (slug "produccion-audiovisual").
  */
-export type ProductionPackage = {
-  id: string;
-  name: string;
-  summary: string;
-  price: number;
-  includes: string[];
-  featured?: boolean;
-};
+export type ShowcaseReel = { id: string; title: string; video: string; poster: string };
 
-export const productionPackages: ProductionPackage[] = [
-  {
-    id: "reel-esencial",
-    name: "Reel Esencial",
-    summary: "Un Reel vertical para presentar tu negocio o un producto.",
-    price: 1490,
-    includes: [
-      "1 Reel vertical 9:16 de hasta 20 segundos",
-      "Edición con tus fotos, videos o capturas",
-      "Textos animados y logotipo",
-      "Música libre de derechos",
-      "1 ronda de ajustes",
-    ],
-  },
-  {
-    id: "reel-cinematografico",
-    name: "Reel Cinematográfico",
-    summary: "Escenas 3D e interfaces en movimiento, con el estilo de nuestros propios Reels.",
-    price: 3490,
-    featured: true,
-    includes: [
-      "1 Reel vertical 9:16 de hasta 30 segundos",
-      "Escenas 3D, partículas y transiciones cinematográficas",
-      "Animación de tu página, sistema o producto",
-      "Guion y texto publicitario",
-      "2 rondas de ajustes",
-    ],
-  },
-  {
-    id: "campana",
-    name: "Campaña de Reels",
-    summary: "Varias piezas con una misma línea visual para publicar durante el mes.",
-    price: 5990,
-    includes: [
-      "3 Reels verticales con identidad visual unificada",
-      "Textos, descripciones y llamadas a la acción para Facebook e Instagram",
-      "Calendario de publicación sugerido",
-      "Versiones listas para cada red",
-      "2 rondas de ajustes por pieza",
-    ],
-  },
-];
-
-/** Reels propios que se muestran como portafolio (archivos en /public/reels). */
-export const showcaseReels = [
+export const showcaseReels: ShowcaseReel[] = [
   { id: "reel-02", title: "Presentación del estudio", video: "/reels/reel-02.mp4", poster: "/reels/reel-02.jpg" },
   { id: "reel-03", title: "Sistemas y plataformas empresariales", video: "/reels/reel-03.mp4", poster: "/reels/reel-03.jpg" },
+  { id: "reel-04", title: "Soporte computacional", video: "/reels/reel-04.mp4", poster: "/reels/reel-04.jpg" },
 ];
+
+export const getReel = (id: string) => showcaseReels.find((r) => r.id === id);

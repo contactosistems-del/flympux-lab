@@ -15,7 +15,7 @@ export function About() {
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <SectionHeader
-            index="06"
+            index="07"
             kicker="Nosotros"
             title={<>Un estudio tecnológico independiente</>}
             text={`${site.name} diseña, desarrolla y da mantenimiento a software, plataformas y sitios web para empresas y emprendedores en todo México.`}
