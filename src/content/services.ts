@@ -117,6 +117,7 @@ export const complementaryServices: ComplementaryService[] = [
 /** Opciones del campo "Servicio de interés" del formulario de contacto. */
 export const contactServiceOptions = [
   ...coreServices.map((s) => s.title),
+  "Producción de Reels y videos",
   ...complementaryServices.map((s) => s.title),
   "Otro",
 ];

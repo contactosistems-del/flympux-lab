@@ -20,6 +20,7 @@ src/
     projects.ts   Portafolio de proyectos reales
     packages.ts   Paquetes comerciales (precios solo con priceApproved: true)
     process.ts    Etapas del proceso comercial y de desarrollo
+    production.ts Paquetes de producción audiovisual (Reels) y Reels de muestra (/public/reels)
   lib/site.ts   Datos de contacto, redes, dirección del sitio y navegación
 public/         Imágenes, capturas de proyectos y galería
 ```

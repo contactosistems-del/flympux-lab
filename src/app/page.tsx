@@ -7,6 +7,7 @@ import { LiveStudio } from "@/components/LiveStudio";
 import { ProjectsTicker } from "@/components/ProjectsTicker";
 import { Projects } from "@/components/Projects";
 import { Packages } from "@/components/Packages";
+import { Production } from "@/components/Production";
 import { Process } from "@/components/Process";
 import { About } from "@/components/About";
 import { Complementary } from "@/components/Complementary";
@@ -15,7 +16,8 @@ import { Footer } from "@/components/Footer";
 
 /**
  * Página de inicio. Las secciones numeradas (01–08) son las principales; AutomationFlow, LiveStudio
- * y ProjectsTicker son bandas visuales intermedias sin numeración.
+ * y ProjectsTicker son bandas visuales intermedias sin numeración;
+ * Production es la línea comercial de producción audiovisual (Reels).
  */
 export default function Home() {
   return (
@@ -30,6 +32,7 @@ export default function Home() {
         <ProjectsTicker />
         <Projects />
         <Packages />
+        <Production />
         <Process />
         <About />
         <Complementary />
