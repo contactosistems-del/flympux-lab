@@ -1,5 +1,5 @@
 import { Button } from "./ui";
-import { BrowserFrame, PhoneFrame } from "./BrowserFrame";
+import { HeroVisual } from "./HeroVisual";
 import { projects, type Project } from "@/content/projects";
 
 /** Proyectos reales que se muestran en la composición del Hero (por slug). */
@@ -21,14 +21,16 @@ export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden border-b border-line pt-[72px]">
       <div className="absolute inset-x-0 top-0 -z-10 h-[640px] grid-bg opacity-40 [mask-image:linear-gradient(#000,transparent)]" aria-hidden />
+      <div className="absolute right-[-10%] top-[120px] -z-10 hidden h-[620px] w-[720px] rounded-full lg:block bg-[radial-gradient(closest-side,rgb(124_255_61/.12),transparent)]" aria-hidden />
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
         <div className="reveal">
           <p className="font-mono text-[13px] text-white/50">
             <span className="text-electric">●</span>&nbsp; Estudio de software · México
           </p>
-          <h1 className="mt-6 font-display text-[clamp(48px,6.6vw,92px)] font-semibold uppercase leading-[0.95] tracking-[-0.01em] text-white text-balance">
-            Diseñamos y desarrollamos software para empresas.
+          {/* El titular se anima como un solo bloque para que el navegador lo registre completo como contenido principal (LCP). */}
+          <h1 className="hero-title mt-6 font-display text-[clamp(48px,6.6vw,92px)] font-semibold uppercase leading-[0.95] tracking-[-0.01em] text-white text-balance">
+            Diseñamos y desarrollamos <span className="neon-text">software</span> para empresas.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver-2 sm:text-xl">
             Sistemas, plataformas y sitios web construidos a la medida de tu operación, con un proceso claro de principio a fin.
@@ -40,29 +42,8 @@ export function Hero() {
         </div>
 
         <div className="reveal [animation-delay:120ms]">
-          <div className="relative aspect-[10/8.6]">
-            <BrowserFrame
-              src={back.desktop}
-              domain={back.domain}
-              alt={`Captura de ${back.name}`}
-              className="absolute right-0 top-0 w-[74%] opacity-80"
-            />
-            <BrowserFrame
-              src={main.desktop}
-              domain={main.domain}
-              alt={`Captura de ${main.name}`}
-              priority
-              className="absolute bottom-[6%] left-0 w-[82%]"
-            />
-            {phone.mobile && (
-              <PhoneFrame
-                src={phone.mobile}
-                alt={`Captura en celular de ${phone.name}`}
-                className="absolute bottom-0 right-[3%] w-[21%] min-w-[78px]"
-              />
-            )}
-          </div>
-          <p className="mt-5 font-mono text-[12px] text-white/55">
+          <HeroVisual main={main} back={back} phone={phone} />
+          <p className="relative mt-5 font-mono text-[12px] text-white/55">
             Proyectos reales: {main.name} · {back.name} · {phone.name}
           </p>
         </div>

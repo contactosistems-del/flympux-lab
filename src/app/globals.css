@@ -61,5 +61,17 @@ body::before {
 }
 
 
+/*
+ * Titular del Hero: sube con un desplazamiento corto y la palabra en neón se enciende.
+ * El texto es visible desde el primer cuadro (sin máscara ni opacidad) para no retrasar el LCP.
+ */
+@keyframes hero-title-in { from { transform: translateY(0.18em); } to { transform: none; } }
+@keyframes neon-on { 0% { text-shadow: none; color: #fff; } 60% { text-shadow: 0 0 32px rgb(124 255 61 / .8); } 100% { text-shadow: 0 0 24px rgb(124 255 61 / .45), 0 0 2px rgb(124 255 61 / .6); } }
+.hero-title { animation: hero-title-in 1s cubic-bezier(.2,.8,.2,1) both; }
+.hero-title .neon-text { animation: neon-on 1.4s .5s ease-out both; }
+
+/* Texto con luz neón: color de marca con un halo discreto. Usar solo en palabras clave. */
+.neon-text { color: var(--color-electric); text-shadow: 0 0 24px rgb(124 255 61 / .45), 0 0 2px rgb(124 255 61 / .6); }
+
 /* El botón flotante de WhatsApp se oculta mientras el menú móvil está abierto. */
 body[data-menu="open"] .wa-float { display: none; }
