@@ -35,6 +35,8 @@ Para cambiar textos, servicios, proyectos o paquetes se edita `src/content/`; lo
 - Escena en `src/components/three/` (Three.js + React Three Fiber): núcleo de partículas (`ParticleCore`), paneles con capturas reales (`ProjectPanels`) y escena/cámara (`HeroScene`). La calidad se ajusta por dispositivo en `quality.ts`.
 - `src/components/HeroVisual.tsx` muestra primero la composición estática con capturas y, cuando el navegador queda libre, carga la escena y hace un fundido.
 - La escena se pausa cuando el Hero sale de pantalla y no se muestra si el visitante pidió reducir el movimiento o si no hay WebGL.
+- Inicio según el equipo (`quality.ts`): en computadora y celulares capaces la escena arranca al terminar la carga; en celulares de gama baja (4 núcleos o menos, o 3 GB de memoria o menos) arranca con el primer scroll o toque. En celular la escena es un fondo del titular sin paneles (`HeroBackdrop`).
+- **Medir en un dispositivo real**: abrir la página con `?rendimiento` (p. ej. `/?rendimiento`) muestra FPS, calidad elegida y si la escena está activa.
 - **Desactivar el 3D**: definir `NEXT_PUBLIC_HERO_3D=off` en el entorno de despliegue (o cambiar `HERO_3D_ENABLED` en `src/lib/features.ts`) y volver a construir. El paquete 3D deja de descargarse.
 
 ## Configuración (un solo archivo)

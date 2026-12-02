@@ -10,6 +10,10 @@ import type { SceneQuality } from "./quality";
  * Escena 3D del Hero: núcleo de partículas, paneles con proyectos reales,
  * retícula en perspectiva y partículas de ambiente.
  *
+ * Variantes:
+ * - "full": escritorio, con paneles de proyectos junto al titular.
+ * - "backdrop": celular, solo núcleo y retícula como fondo del titular (sin paneles, para no competir con el texto).
+ *
  * Rendimiento:
  * - El render se detiene cuando el Hero sale de pantalla (frameloop "never").
  * - La densidad de píxeles y el número de partículas dependen de `quality`.
@@ -81,9 +85,10 @@ function Rig({ children, pointerParallax, introProgress, onReady }: {
   return <group ref={group}>{children}</group>;
 }
 
-export default function HeroScene({ quality, panels, onReady }: {
+export default function HeroScene({ quality, panels = [], variant = "full", onReady }: {
   quality: SceneQuality;
-  panels: PanelConfig[];
+  panels?: PanelConfig[];
+  variant?: "full" | "backdrop";
   /** Se llama cuando la escena ya dibujó su primer cuadro (para el fundido con la versión estática). */
   onReady: () => void;
 }) {
@@ -105,14 +110,16 @@ export default function HeroScene({ quality, panels, onReady }: {
       <Canvas
         dpr={dpr}
         frameloop={visible ? "always" : "never"}
-        camera={{ position: [0, 0.3, quality.compact ? 7.4 : 6.9], fov: 40 }}
+        camera={{ position: [0, 0.3, variant === "backdrop" ? 6.6 : 6.9], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <fog attach="fog" args={["#060706", 5.5, 13]} />
         <Suspense fallback={null}>
           <Rig pointerParallax={quality.pointerParallax} introProgress={introProgress} onReady={onReady}>
-            <ParticleCore count={quality.coreParticles} pixelRatio={dpr} introProgress={introProgress} />
-            <ProjectPanels panels={panels} introProgress={introProgress} />
+            <group position={variant === "backdrop" ? [0.6, 0.7, 0] : [0, 0, 0]}>
+              <ParticleCore count={quality.coreParticles} pixelRatio={dpr} introProgress={introProgress} />
+            </group>
+            {variant === "full" && <ProjectPanels panels={panels} introProgress={introProgress} />}
             <Dust count={quality.dustParticles} />
             <gridHelper args={[30, 40, "#2f7d18", "#173d0c"]} position={[0, -1.75, 0]} />
           </Rig>

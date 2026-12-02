@@ -1,5 +1,6 @@
 import { Button } from "./ui";
-import { HeroVisual } from "./HeroVisual";
+import { HeroBackdrop, HeroVisual } from "./HeroVisual";
+import { PerformanceOverlay } from "./three/PerformanceOverlay";
 import { projects, type Project } from "@/content/projects";
 
 /** Proyectos reales que se muestran en la composición del Hero (por slug). */
@@ -21,6 +22,8 @@ export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden border-b border-line pt-[72px]">
       <div className="absolute inset-x-0 top-0 -z-10 h-[640px] grid-bg opacity-40 [mask-image:linear-gradient(#000,transparent)]" aria-hidden />
+      <HeroBackdrop />
+      <PerformanceOverlay />
       <div className="absolute right-[-10%] top-[120px] -z-10 hidden h-[620px] w-[720px] rounded-full lg:block bg-[radial-gradient(closest-side,rgb(124_255_61/.12),transparent)]" aria-hidden />
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
