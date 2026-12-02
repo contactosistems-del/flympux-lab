@@ -39,13 +39,13 @@ export function Button({ href, children, variant = "primary", external = false, 
   const ic: BtnIcon = icon ?? (variant === "primary" ? "arrow" : "none");
   const sizing = size === "sm" ? "min-h-10 px-4 text-sm gap-2" : "min-h-[50px] px-6 text-[15px] gap-2.5";
   const styles = variant === "primary"
-    ? "bg-electric text-[#06120a] hover:bg-[#93ff63]"
+    ? "bg-electric text-[#06120a] hover:bg-[#93ff63] hover:shadow-[0_0_28px_-4px_rgb(124_255_61/.7)]"
     : "border border-line-strong text-white hover:border-white/40 hover:bg-white/[0.04]";
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric ${sizing} ${styles} ${className}`}
+      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-[color,background-color,box-shadow,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric ${sizing} ${styles} ${className}`}
     >
       {ic === "whatsapp" && <WhatsAppIcon size={size === "sm" ? 15 : 17} />}
       <span>{children}</span>

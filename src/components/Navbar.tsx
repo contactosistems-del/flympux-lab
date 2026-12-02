@@ -35,7 +35,7 @@ export function Navbar() {
         <ul className="ml-auto hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} className="text-sm text-silver-2 transition-colors hover:text-white">{n.label}</a>
+              <a href={n.href} className="relative text-sm text-silver-2 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-electric after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100">{n.label}</a>
             </li>
           ))}
         </ul>
