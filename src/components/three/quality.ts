@@ -40,10 +40,14 @@ export function detectSceneQuality(): SceneQuality | null {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
   if (!supportsWebGL()) return null;
 
+  // deviceMemory solo existe en navegadores basados en Chromium (Chrome, Edge, Samsung Internet).
+  // Safari y Firefox no lo informan y además limitan hardwareConcurrency para evitar el rastreo
+  // (Safari en iPhone siempre reporta 2), así que en esos navegadores no se usa para clasificar
+  // y el equipo se considera capaz.
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  const reliableSignals = typeof memory === "number";
   const cores = navigator.hardwareConcurrency ?? 8;
-  // deviceMemory solo existe en navegadores basados en Chromium; en los demás se asume un equipo capaz.
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-  const lowEnd = cores <= LOW_END_MAX_CORES || memory <= LOW_END_MAX_MEMORY_GB;
+  const lowEnd = reliableSignals && (cores <= LOW_END_MAX_CORES || memory <= LOW_END_MAX_MEMORY_GB);
   const compact = window.matchMedia("(max-width: 1023px)").matches;
   const pointerParallax = window.matchMedia("(pointer: fine)").matches;
   // Solo los celulares de gama baja esperan la primera interacción; en computadora se inicia al cargar.
