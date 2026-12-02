@@ -45,8 +45,58 @@ body::before {
 
 
 /* Entrada suave al cargar (nunca oculta contenido: si no hay animación, todo se ve). */
-@keyframes reveal-in { from { opacity: .001; transform: translateY(14px) } to { opacity: 1; transform: none } }
-.reveal { animation: reveal-in .9s cubic-bezier(.2,.7,.2,1) both; }
+/* Entrada del Hero al cargar (siempre visible desde el primer cuadro). */
+@keyframes hero-enter { from { opacity: .001; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.hero-enter { animation: hero-enter .9s cubic-bezier(.2,.7,.2,1) both; }
+
+/* ===================== Animaciones al hacer scroll =====================
+ * Controladas por AnimationObserver.tsx:
+ * - .reveal: aparece al entrar en pantalla. El estado oculto solo existe con html[data-anim].
+ * - [data-animate]: las animaciones en bucle de sus hijos (.loop) solo corren con data-inview="true".
+ */
+.reveal { transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+html[data-anim] .reveal:not([data-revealed]) { opacity: 0; transform: translateY(28px); }
+/* !important para que también aplique a animaciones declaradas en línea (style) dentro de los componentes. */
+[data-animate] .loop, [data-animate].loop { animation-play-state: paused !important; }
+[data-inview="true"] .loop, [data-inview="true"].loop { animation-play-state: running !important; }
+
+/* Transición entre secciones: un pulso de luz recorre la línea superior de cada sección visible. */
+@keyframes section-scan { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+main > section { position: relative; }
+main > section + section::before {
+  content: ""; position: absolute; top: -1px; left: 0; height: 1px; width: 30%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(124 255 61 / .9), transparent);
+  animation: section-scan 7s linear infinite; animation-play-state: paused;
+}
+main > section[data-inview="true"]::before { animation-play-state: running; }
+
+/* Utilidades de animación reutilizables (transform y opacity: baratas en celular). */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes type { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
+@keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes travel-x { from { left: 0%; } to { left: 100%; } }
+@keyframes travel-y { from { top: 0%; } to { top: 100%; } }
+@keyframes dash { to { stroke-dashoffset: 0; } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(38px, 22px); } 66% { transform: translate(-18px, 46px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07) translateY(-1.5%); } }
+@keyframes slide-screens { 0%, 40% { transform: translateX(0); } 50%, 90% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+@keyframes pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+.caret::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--color-electric); animation: blink 1s steps(1) infinite; }
+.type-line { display: inline-block; overflow: hidden; white-space: pre; vertical-align: bottom; width: 0; }
+[data-inview="true"] .type-line, [data-revealed] .type-line { animation: type .9s steps(var(--n)) var(--d, 0s) forwards; }
+.appear { opacity: 0; }
+[data-inview="true"] .appear, [data-revealed] .appear { animation: rise .5s ease-out var(--d, 0s) forwards; }
+
+/* Portafolio: las capturas se mueven lentamente mientras están en pantalla. */
+.case-media figure img { animation: kenburns 14s ease-in-out infinite alternate; animation-play-state: paused; transform-origin: 50% 20%; }
+.case-media[data-inview="true"] figure img { animation-play-state: running; }
+@media (hover: hover) {
+  .case-media { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .case-media:hover { transform: perspective(1400px) rotateX(2deg) rotateY(-3deg) translateY(-4px); }
+}
 
 .grid-bg {
   background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
@@ -57,7 +107,9 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { animation: none !important; opacity: 1; transform: none; }
+  .reveal, html[data-anim] .reveal:not([data-revealed]) { opacity: 1 !important; transform: none !important; }
+  .type-line { width: auto !important; }
+  .appear { opacity: 1 !important; }
 }
 
 

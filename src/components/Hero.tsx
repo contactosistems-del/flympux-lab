@@ -27,7 +27,7 @@ export function Hero() {
       <div className="absolute right-[-10%] top-[120px] -z-10 hidden h-[620px] w-[720px] rounded-full lg:block bg-[radial-gradient(closest-side,rgb(124_255_61/.12),transparent)]" aria-hidden />
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
-        <div className="reveal">
+        <div className="hero-enter">
           <p className="font-mono text-[13px] text-white/50">
             <span className="text-electric">●</span>&nbsp; Estudio de software · México
           </p>
@@ -44,7 +44,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="reveal [animation-delay:120ms]">
+        <div className="hero-enter [animation-delay:120ms]">
           <HeroVisual main={main} back={back} phone={phone} />
           <p className="relative mt-5 font-mono text-[12px] text-white/55">
             Proyectos reales: {main.name} · {back.name} · {phone.name}

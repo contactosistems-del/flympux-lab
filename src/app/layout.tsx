@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { WhatsAppFloat } from "@/components/Social";
+import { AnimationObserver } from "@/components/AnimationObserver";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <WhatsAppFloat />
+        <AnimationObserver />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

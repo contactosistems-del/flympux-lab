@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal, SectionHeader } from "./ui";
 import { coreServices } from "@/content/services";
+import { ServiceVisual } from "./ServiceVisual";
 
 export function Services() {
   return (
@@ -15,10 +16,13 @@ export function Services() {
 
         <ul className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {coreServices.map((service, i) => (
-            <li key={service.id} className="bg-ink p-7">
+            <li key={service.id} className="group bg-ink p-7 transition-colors duration-300 hover:bg-ink-2">
               <Reveal delay={(i % 4) * 60}>
-                <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 font-display text-[26px] font-semibold uppercase leading-none text-white">{service.title}</h3>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
+                  <ServiceVisual id={service.id} />
+                </div>
+                <h3 className="mt-6 font-display text-[26px] font-semibold uppercase leading-none text-white">{service.title}</h3>
                 <p className="mt-4 text-[15px] leading-relaxed text-silver-2">{service.description}</p>
                 <p className="mt-6 font-mono text-xs text-white/55">{service.tags.join(" · ")}</p>
               </Reveal>

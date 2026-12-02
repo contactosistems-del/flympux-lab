@@ -35,7 +35,7 @@ function CaseMeta({ project, index }: { project: Project; index: number }) {
 
 function Screens({ project, large = false }: { project: Project; large?: boolean }) {
   return (
-    <div className={`relative ${project.mobile ? (large ? "pb-8 pr-10 sm:pr-16" : "pb-6 pr-8") : ""}`}>
+    <div className={`case-media relative ${project.mobile ? (large ? "pb-8 pr-10 sm:pr-16" : "pb-6 pr-8") : ""}`} data-animate>
       <BrowserFrame src={project.desktop} domain={project.domain} alt={`Captura de ${project.name}`} />
       {project.mobile && (
         <PhoneFrame
