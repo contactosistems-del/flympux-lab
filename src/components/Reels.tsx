@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Button, Reveal, SectionHeader } from "./ui";
+import { Button, SectionHeader } from "./ui";
 import { reels, reelPackages, type Reel } from "@/content/reels";
 import { waLink } from "@/lib/site";
 
@@ -89,8 +89,8 @@ function ReelCard({ reel, index, onOpen }: { reel: Reel; index: number; onOpen: 
         </span>
 
         <span className="absolute inset-x-3 bottom-3">
-          <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-electric">{reel.tag}</span>
-          <span className="mt-1 block font-display text-[22px] font-semibold uppercase leading-none text-white">{reel.title}</span>
+          <span className="block text-[12px] font-medium text-electric">{reel.tag}</span>
+          <span className="mt-0.5 block font-display text-[19px] font-normal leading-[1.15] tracking-[-0.01em] text-white">{reel.title}</span>
           <span className="mt-3 flex items-center justify-between font-mono text-[10px] text-white/60">
             <span>{timecode(time)}</span>
             <span>{timecode(reel.duration)}</span>
@@ -124,8 +124,7 @@ export function Reels() {
 
   return (
     <section id="reels" className="relative overflow-hidden border-b border-line py-24 sm:py-32">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_0%,rgb(124_255_61/.10),transparent_65%)]" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           kicker="Producción de Reels"
           title={<>Reels que detienen el scroll</>}
@@ -140,39 +139,38 @@ export function Reels() {
         ))}
       </div>
 
-      {/* Paquetes */}
-      <div className="relative mx-auto mt-14 max-w-4xl px-5 sm:px-8">
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-        {reelPackages.map((pkg) => (
-          <Reveal key={pkg.id} className="flex">
-            <article className={`relative flex w-full flex-col p-7 ${pkg.featured ? "bg-ink-2" : "bg-ink"}`}>
-              {pkg.featured && <span className="absolute inset-x-0 top-0 h-0.5 bg-electric" aria-hidden />}
-              <p className="font-mono text-xs text-white/55">{pkg.reels} Reels · hasta {pkg.maxSeconds} s</p>
-              <p className="mt-6 font-display text-5xl font-semibold uppercase leading-none text-white">{formatMXN(pkg.price)}</p>
-              <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
-                {[`${pkg.reels} Reels verticales 9:16`, `Hasta ${pkg.maxSeconds} segundos cada uno`, "Listos para Facebook e Instagram"].map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] text-white/85">
-                    <span className="mt-[9px] h-1 w-2.5 shrink-0 bg-electric" aria-hidden />
+      {/* Paquetes: dos columnas con el precio como protagonista */}
+      <div className="relative mx-auto mt-16 max-w-7xl px-5 sm:px-8">
+        <div className="grid border-t border-line sm:grid-cols-2">
+          {reelPackages.map((pkg, i) => (
+            <article key={pkg.id} className={`flex flex-col border-b border-line py-10 sm:pb-12 ${i ? "sm:border-l sm:pl-10" : "sm:pr-10"}`}>
+              <h3 className="text-[15px] text-silver-2">{pkg.reels} Reels de hasta {pkg.maxSeconds} segundos</h3>
+              <p className="mt-5 flex items-baseline gap-2 font-display font-light leading-none tracking-[-0.035em] text-white">
+                <span className="text-[clamp(56px,7vw,88px)]">{formatMXN(pkg.price)}</span>
+                <span className="text-[14px] font-normal tracking-normal text-white/45">MXN</span>
+              </p>
+              <ul className="mt-7 space-y-2 text-[15px] leading-[1.5] text-white/85">
+                {["Formato vertical 9:16", `Hasta ${pkg.maxSeconds} segundos cada uno`, "Listos para Facebook e Instagram"].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-[0.7em] h-px w-3 shrink-0 bg-electric" aria-hidden />
                     {item}
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8">
+              <div className="mt-9">
                 <Button
                   href={waLink(`Hola Flympux LAB, quiero cotizar el paquete de ${pkg.reels} Reels de hasta ${pkg.maxSeconds} segundos (${formatMXN(pkg.price)}).`)}
                   external
                   variant={pkg.featured ? "primary" : "ghost"}
                   icon="whatsapp"
                   size="sm"
-                  className="w-full"
                 >
                   Cotizar por WhatsApp
                 </Button>
               </div>
             </article>
-          </Reveal>
-        ))}
-      </div>
+          ))}
+        </div>
       </div>
 
       {/* Visor a pantalla completa */}

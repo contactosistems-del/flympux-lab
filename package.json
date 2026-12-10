@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/funnel-display": "^5.3.1",
+    "@fontsource-variable/funnel-sans": "^5.3.1",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",

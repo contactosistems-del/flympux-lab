@@ -1,4 +1,4 @@
-import { Button, Reveal, SectionHeader } from "./ui";
+import { Button, SectionHeader } from "./ui";
 import { packages, visiblePrice } from "@/content/packages";
 import { waLink } from "@/lib/site";
 
@@ -16,50 +16,46 @@ export function Packages() {
           text="Cada proyecto se cotiza según su alcance. El precio, los entregables y los tiempos se confirman por escrito antes de iniciar."
         />
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
-          {packages.map((pkg, i) => {
+        {/* Lista editorial: cada paquete es una fila que se lee de izquierda a derecha (qué es, para quién, qué incluye, cómo se cotiza). */}
+        <ol className="mt-16 border-t border-line">
+          {packages.map((pkg) => {
             const price = visiblePrice(pkg);
             return (
-              <Reveal key={pkg.id} delay={i * 60} className="flex">
-                <article className={`relative flex w-full flex-col bg-ink p-7 ${pkg.featured ? "bg-ink-2" : ""}`}>
-                  {pkg.featured && <span className="absolute inset-x-0 top-0 h-0.5 bg-electric" aria-hidden />}
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="mt-8 font-display text-[30px] font-semibold uppercase leading-none text-white">{pkg.name}</h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-silver">{pkg.summary}</p>
-                  <p className="mt-5 text-sm leading-relaxed text-silver-2">
-                    <span className="block font-mono text-xs text-white/55">Ideal para</span>
-                    {pkg.idealFor}
+              <li key={pkg.id} className={`relative grid gap-x-10 gap-y-6 border-b border-line py-10 lg:grid-cols-[1.25fr_1fr_1.15fr_auto] lg:py-12 ${pkg.featured ? "lg:pl-6" : ""}`}>
+                {pkg.featured && <span className="absolute bottom-10 left-0 top-10 hidden w-px bg-electric lg:block" aria-hidden />}
+                <div>
+                  <h3 className="font-display text-[28px] font-normal leading-[1.1] tracking-[-0.02em] text-white">{pkg.name}</h3>
+                  <p className="mt-3 max-w-[38ch] text-[15px] leading-[1.6] text-silver-2">{pkg.summary}</p>
+                </div>
+                <p className="max-w-[34ch] text-[15px] leading-[1.6] text-silver-2">
+                  <span className="mb-1.5 block text-[13px] text-white/45">Ideal para</span>
+                  {pkg.idealFor}
+                </p>
+                <ul className="space-y-2 text-[15px] leading-[1.5] text-white/85">
+                  {pkg.includes.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-[0.7em] h-px w-3 shrink-0 bg-electric" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-col items-start gap-4 lg:min-w-[190px] lg:items-end lg:text-right">
+                  <p className="font-display text-[30px] font-light leading-none tracking-[-0.02em] text-white">
+                    {price === null ? "Cotizar" : <><span className="mr-1.5 align-middle text-[13px] font-normal tracking-normal text-white/45">desde</span>{formatMXN(price)}</>}
                   </p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
-                    {pkg.includes.map((item) => (
-                      <li key={item} className="flex gap-3 text-[15px] text-white/85">
-                        <span className="mt-[9px] h-1 w-2.5 shrink-0 bg-electric" aria-hidden />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-8">
-                    <p className="font-display text-3xl font-semibold uppercase text-white">
-                      {price === null ? "Cotizar" : <>Desde {formatMXN(price)}</>}
-                    </p>
-                    <Button
-                      href={waLink(`Hola Flympux LAB, quiero cotizar el paquete ${pkg.name}.`)}
-                      external
-                      variant={pkg.featured ? "primary" : "ghost"}
-                      icon="arrow"
-                      size="sm"
-                      className="mt-5 w-full"
-                    >
-                      Solicitar cotización
-                    </Button>
-                  </div>
-                </article>
-              </Reveal>
+                  <Button
+                    href={waLink(`Hola Flympux LAB, quiero cotizar el paquete ${pkg.name}.`)}
+                    external
+                    variant={pkg.featured ? "primary" : "ghost"}
+                    size="sm"
+                  >
+                    Solicitar cotización
+                  </Button>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

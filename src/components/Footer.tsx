@@ -6,7 +6,6 @@ import { coreServices, complementaryServices } from "@/content/services";
 
 const footerServices = [...coreServices, ...complementaryServices].map((s) => s.title);
 
-
 export function Footer() {
   return (
     <footer className="border-t border-line bg-ink-2/60">

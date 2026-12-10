@@ -19,8 +19,8 @@ export function AutomationFlow() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[13px] text-electric">Automatización</p>
-            <h2 id="automatizacion-titulo" className="mt-4 font-display text-[clamp(32px,4vw,56px)] font-semibold uppercase leading-[0.95] text-white">
+            <p className="text-[15px] font-medium text-electric">Automatización</p>
+            <h2 id="automatizacion-titulo" className="mt-4 font-display text-[clamp(32px,4vw,56px)] font-medium tracking-[-0.015em] leading-[1.04] text-white">
               Procesos conectados de punta a punta
             </h2>
           </div>
@@ -37,7 +37,7 @@ export function AutomationFlow() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>
-                  <span className="block font-display text-xl font-semibold uppercase leading-none text-white">{step.title}</span>
+                  <span className="block font-display text-xl font-medium tracking-[-0.015em] leading-[1.08] text-white">{step.title}</span>
                   <span className="mt-1 block text-sm text-silver-2">{step.detail}</span>
                 </span>
               </Reveal>

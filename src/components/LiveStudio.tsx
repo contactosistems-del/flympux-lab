@@ -30,9 +30,9 @@ export function LiveStudio() {
     <section aria-labelledby="estudio-titulo" className="overflow-hidden border-b border-line py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-3xl">
-          <p className="font-mono text-[13px] text-electric">Así construimos</p>
-          <h2 id="estudio-titulo" className="mt-4 font-display text-[clamp(36px,4.6vw,64px)] font-semibold uppercase leading-[0.95] text-white">
-            Del código al producto <span className="neon-text">en movimiento</span>
+          <p className="text-[15px] font-medium text-electric">Así construimos</p>
+          <h2 id="estudio-titulo" className="mt-4 font-display text-[clamp(36px,4.6vw,64px)] font-medium tracking-[-0.015em] leading-[1.04] text-white">
+            Del código al producto en movimiento
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-silver-2">
             Diseño, desarrollo, pruebas y publicación trabajando en conjunto en cada proyecto.

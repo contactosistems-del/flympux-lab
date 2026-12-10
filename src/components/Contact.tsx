@@ -94,7 +94,7 @@ export function Contact() {
                 <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric text-ink">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 12l5 5L20 7" /></svg>
                 </span>
-                <h3 className="mt-6 font-display text-3xl font-semibold uppercase text-white">
+                <h3 className="mt-6 font-display text-3xl font-medium tracking-[-0.015em] text-white">
                   {status === "done" && site.formEndpoint ? "¡Recibimos tu solicitud!" : "¡Tu solicitud está lista!"}
                 </h3>
                 <p className="mx-auto mt-3 max-w-md text-muted">

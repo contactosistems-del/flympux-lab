@@ -12,9 +12,9 @@ function ProjectLink({ project }: { project: Project }) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 font-mono text-[13px] text-electric underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-2 text-[14px] font-medium text-electric underline decoration-electric/30 underline-offset-[5px] transition-colors hover:decoration-electric"
     >
-      {project.urlLabel ?? "Visitar sitio"} ↗
+      {project.urlLabel ?? "Visitar sitio"}
     </a>
   );
 }
@@ -22,12 +22,12 @@ function ProjectLink({ project }: { project: Project }) {
 function CaseMeta({ project, index }: { project: Project; index: number }) {
   return (
     <>
-      <p className="font-mono text-xs text-white/55">
+      <p className="text-[13px] text-white/50">
         Caso {String(index + 1).padStart(2, "0")} · {project.type}
       </p>
-      <h3 className="mt-3 font-display text-[clamp(30px,3.2vw,44px)] font-semibold uppercase leading-none text-white">{project.name}</h3>
+      <h3 className="mt-3 font-display text-[clamp(30px,3.2vw,44px)] font-medium tracking-[-0.015em] leading-[1.08] text-white">{project.name}</h3>
       <p className="mt-4 leading-relaxed text-silver-2">{project.description}</p>
-      <p className="mt-5 font-mono text-xs text-white/50">{project.tags.join(" · ")}</p>
+      <p className="mt-5 text-[13px] text-white/50">{project.tags.join(", ")}</p>
       {project.note && <p className="mt-4 text-sm text-white/50">{project.note}</p>}
     </>
   );

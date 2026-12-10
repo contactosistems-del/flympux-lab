@@ -19,21 +19,21 @@ export function Services() {
             <li key={service.id} className="group bg-ink p-7 transition-colors duration-300 hover:bg-ink-2">
               <Reveal delay={(i % 4) * 60}>
                 <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
+                  
                   <ServiceVisual id={service.id} />
                 </div>
-                <h3 className="mt-6 font-display text-[26px] font-semibold uppercase leading-none text-white">{service.title}</h3>
+                <h3 className="mt-6 font-display text-[22px] font-medium tracking-[-0.012em] leading-[1.15] text-white">{service.title}</h3>
                 <p className="mt-4 text-[15px] leading-relaxed text-silver-2">{service.description}</p>
-                <p className="mt-6 font-mono text-xs text-white/55">{service.tags.join(" · ")}</p>
+                <p className="mt-6 text-[13px] text-white/50">{service.tags.join(", ")}</p>
               </Reveal>
             </li>
           ))}
           <li className="flex bg-ink-2 p-7">
             <Link href="/#contacto" className="group flex w-full flex-col justify-between gap-10">
-              <span className="font-mono text-xs text-electric">¿Otro requerimiento?</span>
-              <span className="font-display text-[26px] font-semibold uppercase leading-none text-white">
+              <span className="text-[14px] font-medium text-electric">¿Otro requerimiento?</span>
+              <span className="font-display text-[22px] font-medium tracking-[-0.012em] leading-[1.15] text-white">
                 Cuéntanos tu proyecto
-                <span aria-hidden className="ml-2 inline-block text-electric transition-transform group-hover:translate-x-1">→</span>
+                
               </span>
             </Link>
           </li>

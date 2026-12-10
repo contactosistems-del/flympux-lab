@@ -11,8 +11,8 @@ export function Complementary() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[13px] text-electric"><span className="text-white/55">07 /</span> Servicios complementarios</p>
-            <h2 className="mt-4 font-display text-[clamp(30px,3.4vw,44px)] font-semibold uppercase leading-none text-white">También te apoyamos con</h2>
+            <p className="text-[15px] font-medium text-electric">Servicios complementarios</p>
+            <h2 className="mt-4 font-display text-[clamp(30px,3.4vw,44px)] font-medium tracking-[-0.015em] leading-[1.08] text-white">También te apoyamos con</h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-silver-2">Servicios puntuales para negocios y hogares, con precio claro cuando aplica.</p>
         </Reveal>
@@ -20,7 +20,7 @@ export function Complementary() {
         <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {complementaryServices.map((service) => (
             <li key={service.id} id={service.anchor} className="flex scroll-mt-28 flex-col bg-ink p-6">
-              <h3 className="font-display text-[22px] font-semibold uppercase leading-tight text-white">{service.title}</h3>
+              <h3 className="font-display text-[22px] font-medium tracking-[-0.015em] leading-tight text-white">{service.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-silver-2">{service.description}</p>
               {service.prices && (
                 <dl className="mt-5 space-y-1.5 border-t border-line pt-4">
@@ -37,9 +37,9 @@ export function Complementary() {
                 href={ctaHref(service.cta)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto pt-6 font-mono text-[13px] text-electric underline-offset-4 hover:underline"
+                className="mt-auto pt-6 text-[14px] font-medium text-electric underline decoration-electric/30 underline-offset-[5px] transition-colors hover:decoration-electric"
               >
-                {service.cta.label} ↗
+                {service.cta.label}
               </a>
             </li>
           ))}

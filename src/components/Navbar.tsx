@@ -62,10 +62,9 @@ export function Navbar() {
 
       <div id="menu-movil" hidden={!open} className="h-[calc(100svh-72px)] overflow-y-auto border-t border-line bg-ink lg:hidden">
         <ul className="px-5 pt-4">
-          {nav.map((n, i) => (
+          {nav.map((n) => (
             <li key={n.href} className="border-b border-line">
-              <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-4 font-display text-2xl text-white">
-                <span className="font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
+              <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline py-4 font-display text-[26px] font-light tracking-[-0.02em] text-white">
                 {n.label}
               </a>
             </li>

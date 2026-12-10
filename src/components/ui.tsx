@@ -11,19 +11,16 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
 
 /**
  * Encabezado de sección.
- * `index` agrega la numeración técnica ("01 / Servicios"); si se omite, solo se muestra el kicker.
+ * El kicker es una referencia breve de la sección; el titular lleva el peso visual.
  */
-export function SectionHeader({ kicker, title, text, index, center = false }: { kicker: string; title: ReactNode; text?: string; index?: string; center?: boolean }) {
+export function SectionHeader({ kicker, title, text, center = false }: { kicker: string; title: ReactNode; text?: string; /** Obsoleto: las secciones ya no se numeran. */ index?: string; center?: boolean }) {
   return (
     <Reveal className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className="inline-flex items-center gap-2 font-mono text-[13px] text-electric">
-        {index && <span className="text-white/55">{index} /</span>}
-        {kicker}
-      </p>
-      <h2 className="mt-5 font-display text-[clamp(40px,5.4vw,72px)] font-semibold uppercase leading-[0.95] text-white text-balance">
+      <p className="text-[15px] font-medium text-electric">{kicker}</p>
+      <h2 className="mt-4 font-display text-[clamp(32px,3.9vw,54px)] font-normal leading-[1.06] tracking-[-0.022em] text-white text-balance">
         {title}
       </h2>
-      {text && <p className={`mt-6 max-w-2xl text-lg leading-relaxed text-silver-2 ${center ? "mx-auto" : ""}`}>{text}</p>}
+      {text && <p className={`mt-5 max-w-[58ch] text-[17px] leading-[1.6] text-silver-2 ${center ? "mx-auto" : ""}`}>{text}</p>}
     </Reveal>
   );
 }
@@ -31,26 +28,36 @@ export function SectionHeader({ kicker, title, text, index, center = false }: { 
 type BtnIcon = "arrow" | "whatsapp" | "none";
 
 /**
- * Botón-enlace del sitio.
- * - primary: verde de marca sólido, reservado para la acción principal de cada bloque.
- * - ghost: contorno fino sobre fondo oscuro, para acciones secundarias.
+ * Botón-enlace del sitio. Jerarquía:
+ * - primary: verde de marca sólido. Una sola acción principal por bloque.
+ * - ghost: contorno fino; acciones secundarias junto a una primaria.
+ * - link: texto subrayado; acciones terciarias dentro de tarjetas o listas.
  */
-export function Button({ href, children, variant = "primary", external = false, icon, size = "md", className = "" }: { href: string; children: ReactNode; variant?: "primary" | "ghost"; external?: boolean; icon?: BtnIcon; size?: "sm" | "md"; className?: string }) {
-  const ic: BtnIcon = icon ?? (variant === "primary" ? "arrow" : "none");
-  const sizing = size === "sm" ? "min-h-10 px-4 text-sm gap-2" : "min-h-[50px] px-6 text-[15px] gap-2.5";
+export function Button({ href, children, variant = "primary", external = false, icon = "none", size = "md", className = "" }: { href: string; children: ReactNode; variant?: "primary" | "ghost" | "link"; external?: boolean; icon?: BtnIcon; size?: "sm" | "md"; className?: string }) {
+  const ext = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric";
+  if (variant === "link") {
+    return (
+      <a href={href} {...ext} className={`group inline-flex items-center gap-2 text-[15px] font-medium text-white underline decoration-white/30 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-electric hover:decoration-electric ${focus} ${className}`}>
+        {icon === "whatsapp" && <WhatsAppIcon size={15} />}
+        <span>{children}</span>
+      </a>
+    );
+  }
+  const sizing = size === "sm" ? "min-h-11 px-5 text-[14px] gap-2" : "min-h-12 px-6 text-[15px] gap-2.5";
   const styles = variant === "primary"
-    ? "bg-electric text-[#06120a] hover:bg-[#93ff63] hover:shadow-[0_0_28px_-4px_rgb(124_255_61/.7)]"
-    : "border border-line-strong text-white hover:border-white/40 hover:bg-white/[0.04]";
+    ? "bg-electric text-[#051006] hover:bg-[#a4ff7c] active:bg-[#6ae62f]"
+    : "border border-white/20 text-white hover:border-white/60 hover:bg-white/[0.04] active:bg-white/[0.08]";
   return (
     <a
       href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-[color,background-color,box-shadow,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric ${sizing} ${styles} ${className}`}
+      {...ext}
+      className={`group inline-flex items-center justify-center rounded-full font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.985] ${focus} ${sizing} ${styles} ${className}`}
     >
-      {ic === "whatsapp" && <WhatsAppIcon size={size === "sm" ? 15 : 17} />}
+      {icon === "whatsapp" && <WhatsAppIcon size={size === "sm" ? 15 : 17} />}
       <span>{children}</span>
-      {ic === "arrow" && (
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden>
+      {icon === "arrow" && (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden>
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       )}

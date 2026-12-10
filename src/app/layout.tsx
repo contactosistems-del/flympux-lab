@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/barlow-condensed/500.css";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import { site } from "@/lib/site";

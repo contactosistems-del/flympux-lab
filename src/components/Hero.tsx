@@ -28,26 +28,24 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
         <div className="hero-enter">
-          <p className="font-mono text-[13px] text-white/50">
-            <span className="text-electric">●</span>&nbsp; Estudio de software · México
-          </p>
+          <p className="text-[15px] text-silver-2">Estudio de software en México</p>
           {/* El titular se anima como un solo bloque para que el navegador lo registre completo como contenido principal (LCP). */}
-          <h1 className="hero-title mt-6 font-display text-[clamp(48px,6.6vw,92px)] font-semibold uppercase leading-[0.95] tracking-[-0.01em] text-white text-balance">
-            Diseñamos y desarrollamos <span className="neon-text">software</span> para empresas.
+          <h1 className="hero-title mt-5 font-display text-[clamp(40px,5.7vw,82px)] font-light leading-[1.02] tracking-[-0.03em] text-white text-balance">
+            Diseñamos y desarrollamos software para empresas.<span className="hero-caret" aria-hidden />
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver-2 sm:text-xl">
+          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-silver-2 sm:text-lg">
             Sistemas, plataformas y sitios web construidos a la medida de tu operación, con un proceso claro de principio a fin.
           </p>
-          <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/#contacto">Solicitar cotización</Button>
-            <Button href="/#proyectos" variant="ghost">Ver proyectos</Button>
+            <Button href="/#proyectos" variant="link">Ver proyectos</Button>
           </div>
         </div>
 
         <div className="hero-enter [animation-delay:120ms]">
           <HeroVisual main={main} back={back} phone={phone} />
-          <p className="relative mt-5 font-mono text-[12px] text-white/55">
-            Proyectos reales: {main.name} · {back.name} · {phone.name}
+          <p className="relative mt-5 text-[13px] text-white/55">
+            Proyectos reales: {main.name}, {back.name} y {phone.name}
           </p>
         </div>
       </div>
@@ -56,8 +54,7 @@ export function Hero() {
         <ul className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {capabilities.map((c, i) => (
             <li key={c} className={`py-6 pr-4 text-[15px] text-silver ${i % 2 ? "pl-4 border-l border-line lg:pl-6" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-6" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}>
-              <span className="block font-mono text-xs text-white/55">{String(i + 1).padStart(2, "0")}</span>
-              <span className="mt-2 block">{c}</span>
+              {c}
             </li>
           ))}
         </ul>

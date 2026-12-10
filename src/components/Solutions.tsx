@@ -17,24 +17,24 @@ export function Solutions() {
         />
 
         <div className="mt-16 border-t border-line">
-          <div className="hidden grid-cols-[1fr_1.2fr_1.2fr_0.9fr] gap-8 border-b border-line py-4 font-mono text-xs text-white/55 lg:grid">
+          <div className="hidden grid-cols-[1fr_1.2fr_1.2fr_0.9fr] gap-8 border-b border-line py-4 text-[13px] text-white/50 lg:grid">
             <span>Sector</span><span>Necesidad</span><span>Solución</span><span>Caso real</span>
           </div>
           {solutions.map((s, i) => (
             <Reveal key={s.id} delay={i * 50}>
               <article className="grid gap-3 border-b border-line py-8 lg:grid-cols-[1fr_1.2fr_1.2fr_0.9fr] lg:gap-8">
-                <h3 className="font-display text-2xl font-semibold uppercase leading-tight text-white">{s.sector}</h3>
+                <h3 className="font-display text-2xl font-medium tracking-[-0.015em] leading-tight text-white">{s.sector}</h3>
                 <p className="text-[15px] leading-relaxed text-silver-2">
-                  <span className="mr-2 font-mono text-xs text-white/55 lg:hidden">Necesidad</span>{s.need}
+                  <span className="mr-2 text-[13px] text-white/50 lg:hidden">Necesidad</span>{s.need}
                 </p>
                 <p className="text-[15px] leading-relaxed text-silver">
-                  <span className="mr-2 font-mono text-xs text-white/55 lg:hidden">Solución</span>{s.solution}
+                  <span className="mr-2 text-[13px] text-white/50 lg:hidden">Solución</span>{s.solution}
                 </p>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1">
                   {s.projects.map((slug) => (
                     <li key={slug}>
-                      <Link href={`/#proyecto-${slug}`} className="font-mono text-[13px] text-electric underline-offset-4 hover:underline">
-                        {projectName(slug)} →
+                      <Link href={`/#proyecto-${slug}`} className="text-[14px] font-medium text-electric underline decoration-electric/30 underline-offset-[5px] transition-colors hover:decoration-electric">
+                        {projectName(slug)}
                       </Link>
                     </li>
                   ))}

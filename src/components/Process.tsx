@@ -23,7 +23,7 @@ export function Process() {
                     </span>
                   )}
                 </div>
-                <h3 className="mt-6 font-display text-2xl font-semibold uppercase leading-none text-white">{step.title}</h3>
+                <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.015em] leading-[1.08] text-white">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.description}</p>
               </Reveal>
             </li>
