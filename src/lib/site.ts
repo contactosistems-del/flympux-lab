@@ -53,6 +53,7 @@ export const nav = [
   { href: "/#soluciones", label: "Soluciones" },
   { href: "/#proyectos", label: "Proyectos" },
   { href: "/#paquetes", label: "Paquetes" },
+  { href: "/#reels", label: "Reels" },
   { href: "/#proceso", label: "Proceso" },
   { href: "/#nosotros", label: "Nosotros" },
   { href: "/#contacto", label: "Contacto" },

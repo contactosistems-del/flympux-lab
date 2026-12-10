@@ -127,3 +127,26 @@ main > section[data-inview="true"]::before { animation-play-state: running; }
 
 /* El botón flotante de WhatsApp se oculta mientras el menú móvil está abierto. */
 body[data-menu="open"] .wa-float { display: none; }
+
+/* ── Producción de Reels: tarjetas con profundidad 3D ── */
+.reel-stage { perspective: 1100px; flex: 0 0 min(62vw, 260px); }
+@media (min-width: 1024px) { .reel-stage { flex: initial; } }
+.reel-card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .02);
+}
+.reel-card:hover {
+  border-color: rgb(124 255 61 / .45);
+  box-shadow: 0 40px 70px -28px rgb(0 0 0 / .95), 0 0 40px -12px rgb(124 255 61 / .35);
+}
+.reel-glare {
+  background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / .14), transparent 45%);
+  opacity: 0; transition: opacity .3s;
+}
+.reel-card:hover .reel-glare { opacity: 1; }
+.reel-row { scrollbar-width: none; }
+.reel-row::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .reel-card { transition: none; transform: none; } }
