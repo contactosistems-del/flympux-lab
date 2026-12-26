@@ -114,7 +114,7 @@ html[data-anim] .reveal:not([data-revealed]) { opacity: 0; }
 
 
 /* El botón flotante de WhatsApp se oculta mientras el menú móvil está abierto. */
-body[data-menu="open"] .wa-float { display: none; }
+body[data-menu="open"] .dock { display: none; }
 
 /* ── Producción de Reels: tarjetas con profundidad 3D ── */
 .reel-stage { perspective: 1100px; flex: 0 0 min(62vw, 260px); }
@@ -143,3 +143,8 @@ body[data-menu="open"] .wa-float { display: none; }
 body { text-rendering: optimizeLegibility; }
 h1, h2, h3 { font-kerning: normal; }
 .font-display { font-variant-numeric: lining-nums; }
+
+/* Botones flotantes de contacto: entran escalonados una vez al cargar */
+.dock-item { animation: dock-in .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.6s + var(--i, 0) * 70ms); }
+@keyframes dock-in { from { opacity: 0; transform: translateY(12px) scale(.92); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dock-item { animation: none; } }

@@ -2,7 +2,7 @@ import { Reveal } from "./ui";
 
 /**
  * Banda "Así construimos": escena animada del trabajo del estudio.
- * Editor que escribe código, terminal que compila y publica, y un prototipo que se arma con
+ * Editor que escribe código y un prototipo que se arma con
  * cursores de colaboración identificados por rol (sin personas ni nombres inventados).
  * Las animaciones arrancan al entrar en pantalla (data-animate) y se pausan fuera de ella.
  */
@@ -15,15 +15,9 @@ const codeLines: { text: string; indent?: number; accent?: boolean }[] = [
   { text: "}" },
 ];
 
-const terminal = [
-  { text: "$ npm run build", ok: "Compilado" },
-  { text: "$ npm test", ok: "Pruebas superadas" },
-  { text: "$ desplegar --produccion", ok: "Sitio en línea" },
-];
 
 /** Tiempo (s) en que cada línea de código empieza a escribirse. */
 const lineDelay = (i: number) => 0.3 + i * 0.75;
-const CODE_DONE = lineDelay(codeLines.length);
 
 export function LiveStudio() {
   return (
@@ -65,16 +59,6 @@ export function LiveStudio() {
           </Reveal>
 
           <div className="grid gap-4">
-            {/* Terminal */}
-            <Reveal delay={120} className="rounded-2xl border border-line-strong bg-black p-5 font-mono text-[13px] leading-7">
-              {terminal.map((line, i) => (
-                <div key={line.text} className="appear" style={{ "--d": `${CODE_DONE + i * 0.9}s` } as React.CSSProperties}>
-                  <span className="text-white/70">{line.text}</span>
-                  <span className="ml-3 text-electric">✓ {line.ok}</span>
-                </div>
-              ))}
-            </Reveal>
-
             {/* Prototipo con cursores de colaboración */}
             <Reveal delay={200} className="relative overflow-hidden rounded-2xl border border-line-strong bg-ink-2 p-5">
               <div className="grid grid-cols-[1.4fr_1fr] gap-3">

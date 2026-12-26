@@ -31,10 +31,10 @@ export function Hero() {
           <p className="text-[15px] text-silver-2">Estudio de software en México</p>
           {/* El titular se anima como un solo bloque para que el navegador lo registre completo como contenido principal (LCP). */}
           <h1 className="hero-title mt-5 font-display text-[clamp(40px,5.7vw,82px)] font-light leading-[1.02] tracking-[-0.03em] text-white text-balance">
-            Diseñamos y desarrollamos software para empresas.<span className="hero-caret" aria-hidden />
+            Páginas web y sistemas para tu negocio.<span className="hero-caret" aria-hidden />
           </h1>
           <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-silver-2 sm:text-lg">
-            Sistemas, plataformas y sitios web construidos a la medida de tu operación, con un proceso claro de principio a fin.
+            Para negocios locales y empresas: desde la página de tu tienda, restaurante o taller hasta el sistema con el que administras tu día a día. Hechos a tu medida, con un proceso claro de principio a fin.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/#contacto">Solicitar cotización</Button>
@@ -45,7 +45,7 @@ export function Hero() {
         <div className="hero-enter [animation-delay:120ms]">
           <HeroVisual main={main} back={back} phone={phone} />
           <p className="relative mt-5 text-[13px] text-white/55">
-            Proyectos reales: {main.name}, {back.name} y {phone.name}
+            Proyectos y demos: {main.name}, {back.name} y {phone.name}
           </p>
         </div>
       </div>

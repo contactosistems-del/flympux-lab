@@ -58,8 +58,8 @@ export function Projects() {
         <SectionHeader
           index="03"
           kicker="Portafolio"
-          title={<>Proyectos reales en operación</>}
-          text="Sitios, portales y plataformas que diseñamos y desarrollamos para negocios y organizaciones."
+          title={<>Proyectos reales y demos</>}
+          text="Sitios, portales y plataformas que diseñamos y desarrollamos para negocios y organizaciones, y demos que puedes probar."
         />
 
         <div className="mt-16 space-y-20 lg:space-y-28">

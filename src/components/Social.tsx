@@ -37,7 +37,7 @@ export function SocialButtons({ withLabels = false }: { withLabels?: boolean }) 
               </a>
             ) : (
               <span aria-disabled="true" title={`${n.label}: enlace pendiente de configurar`} className={`${base} cursor-not-allowed opacity-40`}>
-                {n.icon}{withLabels && <>{n.label} <small className="text-[12px] text-white/40">(pronto)</small></>}
+                {n.icon}{withLabels && n.label}
               </span>
             )}
           </li>
@@ -47,20 +47,59 @@ export function SocialButtons({ withLabels = false }: { withLabels?: boolean }) 
   );
 }
 
-/** Botón flotante de WhatsApp visible en todas las páginas. */
-export function WhatsAppFloat() {
+export const PhoneIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 4.9 4.9l1.3-2 4 1.6V17a3 3 0 0 1-3 3A15 15 0 0 1 2 7a3 3 0 0 1 3-3z" />
+  </svg>
+);
+
+/**
+ * Botones flotantes de contacto, visibles en todas las páginas:
+ * Instagram, Facebook y Llamar como accesos secundarios, y WhatsApp Business como acción principal.
+ * Un botón sin URL configurada en site.ts no se muestra.
+ */
+export function ContactDock() {
+  const items = [
+    { key: "ig", label: "Instagram", href: site.social.instagram, icon: <InstagramIcon size={20} />, ext: true,
+      hover: "hover:border-transparent hover:bg-[linear-gradient(45deg,#f9a825,#e1306c_55%,#833ab4)] hover:text-white" },
+    { key: "fb", label: "Facebook", href: site.social.facebook, icon: <FacebookIcon size={20} />, ext: true,
+      hover: "hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white" },
+    { key: "tel", label: `Llamar ${site.whatsappDisplay}`, href: site.phone ? `tel:${site.phone}` : "", icon: <PhoneIcon size={20} />, ext: false,
+      hover: "hover:border-electric hover:bg-electric hover:text-[#051006]" },
+  ].filter((i) => i.href);
   return (
-    <a
-      href={waLink()}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
-      className="wa-float group fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full bg-[#25D366] p-4 text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/.8)] transition-colors duration-200 hover:bg-[#1fb857] sm:bottom-7 sm:right-7"
-    >
-      <WhatsAppIcon size={28} />
-      <span className="hidden max-w-0 overflow-hidden whitespace-nowrap pr-0 text-sm font-semibold transition-all duration-500 group-hover:max-w-[160px] group-hover:pr-2 sm:inline">
-        ¿Hablamos?
-      </span>
-    </a>
+    <nav aria-label="Contacto rápido" className="dock fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-2.5 sm:bottom-7 sm:right-7">
+      {items.map((it, i) => (
+        <a
+          key={it.key}
+          href={it.href}
+          {...(it.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          aria-label={it.ext ? `${it.label} de Flympux LAB (se abre en una pestaña nueva)` : it.label}
+          style={{ "--i": i } as React.CSSProperties}
+          className={`dock-item group relative grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#0c0e0d]/85 text-white/85 shadow-[0_10px_24px_-12px_rgb(0_0_0/.9)] backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric sm:h-12 sm:w-12 ${it.hover}`}
+        >
+          {it.icon}
+          <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-[#0c0e0d]/90 px-3 py-1.5 text-[13px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block">
+            {it.label}
+          </span>
+        </a>
+      ))}
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escríbenos por WhatsApp Business (se abre en una pestaña nueva)"
+        style={{ "--i": items.length } as React.CSSProperties}
+        className="dock-item wa-float group mt-1 flex items-center gap-3 rounded-full bg-[#25D366] p-4 text-white shadow-[0_14px_34px_-12px_rgb(37_211_102/.6)] transition-colors duration-200 hover:bg-[#1fb857] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <WhatsAppIcon size={28} />
+        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap pr-0 text-sm font-semibold transition-all duration-500 group-hover:max-w-[160px] group-hover:pr-2 sm:inline">
+          ¿Hablamos?
+        </span>
+      </a>
+    </nav>
   );
 }
+
+/** Compatibilidad: el botón flotante ahora forma parte de ContactDock. */
+export const WhatsAppFloat = ContactDock;

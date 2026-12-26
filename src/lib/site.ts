@@ -22,6 +22,8 @@ export const site = {
   // WhatsApp: número en formato internacional sin "+" ni espacios.
   whatsapp: "525650886350",
   whatsappDisplay: "56 5088 6350",
+  // Teléfono para el botón "Llamar" (formato internacional con +).
+  phone: "+525650886350",
   whatsappMessage:
     "Hola, estoy interesado en los servicios de FLYMPUX LAB. Me gustaría recibir información y una cotización.",
 
@@ -39,8 +41,7 @@ export const site = {
 
   social: {
     facebook: "https://www.facebook.com/Flympuxlab/",
-    // PENDIENTE: URL de tu perfil empresarial de Instagram, p. ej. "https://www.instagram.com/tu-usuario"
-    instagram: "",
+    instagram: "https://www.instagram.com/flympux.photo/",
   },
 };
 

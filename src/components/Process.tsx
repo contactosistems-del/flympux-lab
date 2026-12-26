@@ -9,9 +9,9 @@ export function Process() {
           center
           index="05" kicker="Proceso de trabajo"
           title={<>De la idea a la entrega, por etapas claras</>}
-          text="El desarrollo inicia únicamente con contrato firmado y anticipo confirmado. Así protegemos tu inversión y nuestro trabajo."
+          text="El desarrollo inicia únicamente cuando el alcance, el precio, el contrato y el anticipo están confirmados por escrito. Así protegemos tu inversión y nuestro trabajo."
         />
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, i) => (
             <li key={step.id} className={`relative p-6 ${step.gate ? "bg-ink-2" : "bg-ink"}`}>
               <Reveal delay={i * 60}>

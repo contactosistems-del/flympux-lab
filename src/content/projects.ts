@@ -93,9 +93,9 @@ export const projects: Project[] = [
   {
     slug: "eduworkline",
     name: "EduWorkLine",
-    type: "Plataforma web de capacitación",
+    type: "Demo de plataforma de capacitación",
     description:
-      "Plataforma de cursos para estudiantes: registro, catálogo, lecciones con presentaciones animadas y material descargable, evaluaciones, progreso, constancias con folio verificable y panel administrativo.",
+      "Demo funcional de una plataforma de cursos para estudiantes: registro, catálogo, lecciones con presentaciones animadas y material descargable, evaluaciones, progreso, constancias con folio verificable y panel administrativo.",
     tags: ["Plataforma de cursos", "Panel admin", "Constancias"],
     desktop: "/proyectos/eduworkline-d.webp",
     mobile: "/proyectos/eduworkline-m.webp",

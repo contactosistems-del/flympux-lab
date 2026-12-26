@@ -118,5 +118,6 @@ export const complementaryServices: ComplementaryService[] = [
 export const contactServiceOptions = [
   ...coreServices.map((s) => s.title),
   ...complementaryServices.map((s) => s.title),
+  "Producción de Reels",
   "Otro",
 ];

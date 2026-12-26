@@ -1,8 +1,8 @@
 /**
  * Proceso comercial y de desarrollo de Flympux LAB.
  *
- * Los pasos marcados con `gate: true` son requisitos obligatorios:
- * el desarrollo no inicia hasta que ambos estén cumplidos.
+ * El paso marcado con `gate: true` es requisito obligatorio:
+ * el desarrollo no inicia hasta que alcance, precio, contrato y anticipo estén confirmados por escrito.
  * Este mismo flujo servirá de referencia para las etapas del panel administrativo.
  */
 export type ProcessStep = {
@@ -15,55 +15,24 @@ export type ProcessStep = {
 
 export const processSteps: ProcessStep[] = [
   {
-    id: "solicitud",
-    title: "Solicitud",
+    id: "platicamos",
+    title: "Platicamos",
     description: "Nos cuentas qué necesitas por WhatsApp o formulario. Puedes enviar texto, audios, imágenes o documentos.",
-  },
-  {
-    id: "brief",
-    title: "Brief",
-    description: "Ordenamos la información en un documento con objetivos, alcance y requerimientos.",
   },
   {
     id: "cotizacion",
     title: "Cotización",
-    description: "Recibes una propuesta por escrito con alcance, entregables, tiempos y precio.",
-  },
-  {
-    id: "preview",
-    title: "Preview conceptual",
-    description: "Una maqueta visual con marca de agua para validar la dirección antes de desarrollar.",
-  },
-  {
-    id: "contrato",
-    title: "Contrato y firma",
-    description: "Formalizamos alcance, tiempos, pagos y condiciones por escrito.",
-    gate: true,
-  },
-  {
-    id: "anticipo",
-    title: "Anticipo confirmado",
-    description: "Con el anticipo confirmado se agenda el inicio del desarrollo.",
+    description: "Antes de iniciar confirmamos por escrito el alcance, el precio, el contrato y el anticipo.",
     gate: true,
   },
   {
     id: "desarrollo",
     title: "Desarrollo",
-    description: "Construimos tu proyecto con avances visibles según el calendario aprobado.",
-  },
-  {
-    id: "revisiones",
-    title: "Revisiones",
-    description: "Revisas los avances y solicitas ajustes dentro de las rondas acordadas.",
-  },
-  {
-    id: "aprobacion",
-    title: "Aprobación",
-    description: "Validas el resultado final antes de publicarlo.",
+    description: "Construimos tu proyecto con avances visibles y revisiones dentro de las rondas acordadas.",
   },
   {
     id: "entrega",
     title: "Entrega",
-    description: "Publicamos, entregamos accesos y documentación, y te acompañamos con soporte.",
+    description: "Validas el resultado, lo publicamos y te entregamos accesos y documentación, con soporte.",
   },
 ];
