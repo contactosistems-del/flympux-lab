@@ -127,7 +127,7 @@ export function Reels() {
             <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           kicker="Producción de Reels"
-          title={<>Reels que detienen el scroll</>}
+          title={<>Reels para tu negocio</>}
           text="Videos verticales con escenas 3D cinematográficas para Facebook e Instagram. Estos son algunos de los que hemos producido."
         />
       </div>
